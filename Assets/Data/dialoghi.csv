@@ -1,0 +1,10 @@
+﻿id,scena,personaggio,testo,prossimo_id,scelta1_testo,scelta1_destinazione,scelta2_testo,scelta2_destinazione,scelta3_testo,scelta3_destinazione
+t1,test,Personaggio A,Riga di prova 1,t2,,,,,,
+t2,test,Personaggio B,"Riga di prova 2, con una virgola e ""virgolette""",t3,,,,,,
+,,,,,,,,,,
+
+t3,test,Personaggio A,Riga di prova 3 con scelte,,Scelta di prova 1,t4,Scelta di prova 2,t5,"Scelta di prova 3, con virgola",t6
+t4,test,Personaggio B,Riga di prova 4 (dopo scelta 1),t6,,,,,,
+t5,test,Personaggio B,"Riga di prova 5 (dopo scelta 2)
+su due righe",t6,,,,,,
+t6,test,Personaggio A,Riga di prova 6 (ultima),,,,,,,

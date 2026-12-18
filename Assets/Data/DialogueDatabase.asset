@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 116b2eebb4b4daa428c3e2f87f7b575c, type: 3}
+  m_Name: DialogueDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueDatabase
+  righe:
+  - id: t1
+    scena: test
+    personaggio: Personaggio A
+    testo: Riga di prova 1
+    prossimoId: t2
+    scelte: []
+  - id: t2
+    scena: test
+    personaggio: Personaggio B
+    testo: Riga di prova 2, con una virgola e "virgolette"
+    prossimoId: t3
+    scelte: []
+  - id: t3
+    scena: test
+    personaggio: Personaggio A
+    testo: Riga di prova 3 con scelte
+    prossimoId: 
+    scelte:
+    - testo: Scelta di prova 1
+      destinazione: t4
+    - testo: Scelta di prova 2
+      destinazione: t5
+    - testo: Scelta di prova 3, con virgola
+      destinazione: t6
+  - id: t4
+    scena: test
+    personaggio: Personaggio B
+    testo: Riga di prova 4 (dopo scelta 1)
+    prossimoId: t6
+    scelte: []
+  - id: t5
+    scena: test
+    personaggio: Personaggio B
+    testo: 'Riga di prova 5 (dopo scelta 2)
+
+      su due righe'
+    prossimoId: t6
+    scelte: []
+  - id: t6
+    scena: test
+    personaggio: Personaggio A
+    testo: Riga di prova 6 (ultima)
+    prossimoId: 
+    scelte: []

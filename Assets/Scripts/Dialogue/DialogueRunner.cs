@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -54,7 +55,7 @@ public class DialogueRunner : MonoBehaviour
 
     void Update()
     {
-        if (!InCorso || !PremutoAvanti()) return;
+        if (!InCorso || Time.timeScale == 0f || !PremutoAvanti()) return; // fermo se in pausa
         if (Time.frameCount == frameUltimaRiga) return;     // evita doppio avanzamento nello stesso frame
         if (staScrivendo) { CompletaTesto(); return; }      // primo click: mostra tutto il testo
         if (RigaCorrente.scelte.Count > 0) return;          // con le scelte si avanza solo dai pulsanti
@@ -65,6 +66,8 @@ public class DialogueRunner : MonoBehaviour
     {
         bool spazio = Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
         bool click = Pointer.current != null && Pointer.current.press.wasPressedThisFrame;
+        // Un click su un elemento UI (pulsanti, slider) non fa avanzare il dialogo.
+        if (click && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) click = false;
         return spazio || click;
     }
 

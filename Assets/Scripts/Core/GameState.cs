@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Variabili/flag globali del gioco, per nome. Un flag è un intero: 0 = falso, diverso da 0 = vero.
-// Esempio: GameVars.SetFlag("ha_chiave");  if (GameVars.Flag("ha_chiave")) ...
-public static class GameVars
+// Variabili/flag globali del gioco, per nome (0 = falso/assente).
+// Esempio: GameState.Add("coraggio", 1);  if (GameState.Get("ha_chiave") == 1) ...
+public static class GameState
 {
     static readonly Dictionary<string, int> valori = new Dictionary<string, int>();
 
@@ -20,11 +20,7 @@ public static class GameVars
         OnCambio?.Invoke(nome, valore);
     }
 
-    public static void Aggiungi(string nome, int quantita = 1) => Set(nome, Get(nome) + quantita);
-
-    public static bool Flag(string nome) => Get(nome) != 0;
-
-    public static void SetFlag(string nome, bool valore = true) => Set(nome, valore ? 1 : 0);
+    public static void Add(string nome, int quantita = 1) => Set(nome, Get(nome) + quantita);
 
     // Azzera tutto (anche a ogni avvio del Play, così non restano valori vecchi).
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

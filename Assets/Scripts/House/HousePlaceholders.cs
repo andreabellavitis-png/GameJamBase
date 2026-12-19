@@ -16,8 +16,11 @@ public class HousePlaceholders : MonoBehaviour
     public Material floorMaterial;
     [SerializeField] private Sprite milkAndCookiesSprite;
 
-    // How many cells one copy of the floor texture covers. A bigger number makes the planks bigger.
-    public float floorTextureCells = 2f;
+    // How many cells one copy of the floor texture covers: along the planks (X) and across them (Z).
+    // The texture has 8 planks. A bigger number makes the planks longer (X) or wider (Z).
+    // The length is much bigger than the width: with short planks the floor looks like a brick wall.
+    public float floorTextureCellsX = 12f;
+    public float floorTextureCellsZ = 4f;
 
     public float wallHeight = 0.6f;
     public float wallThickness = 0.1f;
@@ -170,8 +173,8 @@ public class HousePlaceholders : MonoBehaviour
         // from one cell to the next instead of repeating in every cell.
         Renderer floorRenderer = floor.GetComponent<Renderer>();
         floorRenderer.material = floorMaterial;
-        floorRenderer.material.mainTextureScale = new Vector2(1f, 1f) / floorTextureCells;
-        floorRenderer.material.mainTextureOffset = new Vector2(x, y) / floorTextureCells;
+        floorRenderer.material.mainTextureScale = new Vector2(1f / floorTextureCellsX, 1f / floorTextureCellsZ);
+        floorRenderer.material.mainTextureOffset = new Vector2(x / floorTextureCellsX, y / floorTextureCellsZ);
 
         Destroy(floor.GetComponent<Collider>());
     }

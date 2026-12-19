@@ -17,6 +17,10 @@ public class SantaMovement : MonoBehaviour
 
     [SerializeField] private Timer.Timer timer;
     [SerializeField] private AudioClip elfFoundSound;
+
+    // One sound for each H furniture, in the order of HidingPlace.id (the Console shows the numbers).
+    // Where a sound is missing, elfFoundSound is used.
+    [SerializeField] private AudioClip[] elfSoundsByFurniture;
     [SerializeField] private Sprite elfSprite;
     [SerializeField] private Sprite giftElfSprite;
 
@@ -131,7 +135,14 @@ public class SantaMovement : MonoBehaviour
             if (elf != null)
             {
                 bool lastElf = HouseGame.elvesFound + 1 == HouseGame.elvesTotal;
-                elf.JumpOut(lastElf ? giftElfSprite : elfSprite, elfFoundSound);
+                // The sound of the furniture where the elf was hidden.
+                AudioClip sound = elfFoundSound;
+                int furnitureId = elf.hidingPlace.id;
+                if (elfSoundsByFurniture != null && furnitureId < elfSoundsByFurniture.Length && elfSoundsByFurniture[furnitureId] != null)
+                {
+                    sound = elfSoundsByFurniture[furnitureId];
+                }
+                elf.JumpOut(lastElf ? giftElfSprite : elfSprite, sound);
 
                 Debug.Log("There is an elf here! Elves found: " + HouseGame.elvesFound + " of " + HouseGame.elvesTotal);
 

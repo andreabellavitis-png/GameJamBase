@@ -48,7 +48,7 @@ public class ElfSpawner : MonoBehaviour
 
             elf.HideIn(free[index]);
             elves.Add(elf);
-            Debug.Log("Elf hidden in the furniture at cell " + free[index].cells[0]);
+            Debug.Log("Elf hidden in the furniture " + free[index].id + " at cell " + free[index].cells[0]);
 
             free.RemoveAt(index);
         }
@@ -86,7 +86,9 @@ public class ElfSpawner : MonoBehaviour
                 if (grid.IsHidingPlace(x, y) && !IsInAPlace(x, y))
                 {
                     HidingPlace place = new HidingPlace();
+                    place.id = hidingPlaces.Count;
                     AddCell(place, x, y);
+                    Debug.Log("Furniture " + place.id + ": " + place.cells.Count + " cells, the first is " + place.cells[0]);
 
                     // The centre is the average of the centres of the cells.
                     foreach (Vector2Int cell in place.cells)

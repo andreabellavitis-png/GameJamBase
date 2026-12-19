@@ -17,7 +17,11 @@ public class PauseMenu : MonoBehaviour
             Imposta(!InPausa);
     }
 
-    public void Riprendi() => Imposta(false);
+    public void Riprendi()
+    {
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayClick();
+        Imposta(false);
+    }
 
     public void Imposta(bool pausa)
     {

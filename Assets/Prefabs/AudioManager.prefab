@@ -44,6 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da63f618bd78bf940a559a8eb171fb24, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  menuClick: {fileID: 8300000, guid: 4c64ad404a7543d4cbe84c84c269d004, type: 3}
+  lightSound: {fileID: 8300000, guid: fcd16ea8a68092d40b9aae2a4bba2c65, type: 3}
   mixer: {fileID: 24100000, guid: a88f8ea5ad7ec2548b2af286902c37f8, type: 2}
   gruppoMusica: {fileID: -5972547043230807118, guid: a88f8ea5ad7ec2548b2af286902c37f8, type: 2}
   gruppoSfx: {fileID: 8562214007791077301, guid: a88f8ea5ad7ec2548b2af286902c37f8, type: 2}

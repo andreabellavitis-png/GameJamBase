@@ -14,6 +14,11 @@ public class AudioManager : MonoBehaviour
     public AudioMixer mixer;
     public AudioMixerGroup gruppoMusica;
     public AudioMixerGroup gruppoSfx;
+    [SerializeField] private AudioClip menuClick;
+    [SerializeField] private AudioClip lightSound;
+
+    public void PlayClick() => PlaySfx(menuClick);
+    public void PlayLight() => PlaySfx(lightSound);
 
     // Nomi dei parametri esposti nel mixer.
     const string ParamMaster = "MasterVolume", ParamMusica = "MusicVolume", ParamSfx = "SfxVolume";

@@ -90,7 +90,7 @@ public class RoomLights : MonoBehaviour
         {
             yield return null;
         }
-        if (santaSeen)
+        if (santaSeen || (timer != null && !timer.IsRunning))
         {
             yield break;
         }
@@ -101,6 +101,7 @@ public class RoomLights : MonoBehaviour
             yield break; // all the rooms already have the light on
         }
         activeRooms.Add(room);
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayLight();
         Light roomLight = lights[room];
         Debug.Log("The light of room " + room + " flickers!");
 
@@ -115,10 +116,11 @@ public class RoomLights : MonoBehaviour
         roomLight.enabled = true;
         for (float time = 0f; time < onSeconds && !santaSeen; time += Time.deltaTime)
         {
-            if (roomOfCell[santa.cellX, santa.cellY] == room && !santa.isTree)
+            if ((timer == null || timer.IsRunning) && roomOfCell[santa.cellX, santa.cellY] == room && !santa.isTree)
             {
                 Debug.Log("Santa was seen in the light: you lose!");
                 santaSeen = true;
+                HouseGame.caughtByLight = true;
                 if (timer != null) timer.EndTimer();
                 yield break; // the light stays on
             }

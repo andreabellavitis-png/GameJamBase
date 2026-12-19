@@ -1,0 +1,102 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+// Moves Santa one cell at a time with WASD or the arrow keys.
+// Santa starts on the chimney cell (the letter C in the level file).
+public class SantaMovement : MonoBehaviour
+{
+    public HouseGrid grid;
+    public float cellsPerSecond = 6f;
+
+    // The cell Santa is on (or is walking to).
+    public int cellX;
+    public int cellY;
+
+    bool isMoving;
+    Vector3 targetPosition;
+
+    void Start()
+    {
+        Vector2Int start = grid.FindCell('C');
+        cellX = start.x;
+        cellY = start.y;
+        transform.position = grid.CellToWorld(cellX, cellY);
+    }
+
+    void Update()
+    {
+        if (isMoving)
+        {
+            WalkToTarget();
+        }
+        else
+        {
+            ReadKeys();
+        }
+    }
+
+    // Slides Santa towards the centre of the target cell.
+    void WalkToTarget()
+    {
+        float step = cellsPerSecond * grid.cellSize * Time.deltaTime;
+        transform.position = Vector3.MoveTowards(transform.position, targetPosition, step);
+
+        if (transform.position == targetPosition)
+        {
+            isMoving = false;
+        }
+    }
+
+    // Looks at the keyboard and starts a move of one cell.
+    void ReadKeys()
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null)
+        {
+            return;
+        }
+
+        int stepX = 0;
+        int stepY = 0;
+
+        if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed)
+        {
+            stepY = 1;
+        }
+        else if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed)
+        {
+            stepY = -1;
+        }
+        else if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed)
+        {
+            stepX = -1;
+        }
+        else if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed)
+        {
+            stepX = 1;
+        }
+
+        if (stepX != 0 || stepY != 0)
+        {
+            TryMove(stepX, stepY);
+        }
+    }
+
+    // Moves to the next cell only if it is free. Returns true if Santa moved.
+    public bool TryMove(int stepX, int stepY)
+    {
+        int newX = cellX + stepX;
+        int newY = cellY + stepY;
+
+        if (!grid.IsWalkable(newX, newY))
+        {
+            return false;
+        }
+
+        cellX = newX;
+        cellY = newY;
+        targetPosition = grid.CellToWorld(cellX, cellY);
+        isMoving = true;
+        return true;
+    }
+}

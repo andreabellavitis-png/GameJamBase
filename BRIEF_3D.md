@@ -1,0 +1,130 @@
+# Brief per il 3D artist — la casa di Babbo Natale
+
+Il gioco è in 2.5D: la casa è in 3D, i personaggi sono sprite 2D in piedi sul pavimento.
+Babbo Natale si muove **una cella alla volta** su una griglia quadrata, quindi tutto ciò che
+modelli deve stare su quella griglia. Se un pezzo rispetta le regole qui sotto, in Unity va al
+suo posto senza ritocchi.
+
+## 1. La regola base: la griglia
+
+- **1 cella = 1 m × 1 m = 1 unità Unity.**
+- Ogni pezzo occupa un numero **intero** di celle (1×1, 2×1, 2×2...). Niente mezze celle.
+- La casa ha **un solo piano**, pavimento piatto a quota 0. Niente scale o dislivelli.
+- Ogni casa (livello) è descritta da una pianta di testo, una lettera per cella.
+  Quella del primo livello è `Assets/Data/Levels/house1.txt`:
+
+```
+################
+#C.....#.....L.#
+#......#.......#
+#..MM..#..MM...#
+#..............#
+#......#.......#
+####.######.####
+#......#.......#
+#.E....#....M..#
+#......#.......#
+#..M.......P...#
+#......#.....E.#
+################
+```
+
+| Lettera | Significato | Si cammina? |
+|---|---|---|
+| `#` | muro | no |
+| `M` | mobile (tavolo, divano, letto...) | no |
+| `.` | pavimento libero | sì |
+| `C` | camino, punto di partenza | sì |
+| `E` | elfo | sì |
+| `P` | punto dove si consegna il pacco | sì |
+| `L` | latte e biscotti | sì |
+
+La pianta è una bozza: puoi proporne una diversa, basta che resti una griglia di lettere.
+L'alto del file è il **nord** (lontano dalla camera), il basso è il **sud** (vicino alla camera).
+
+## 2. La telecamera
+
+- Guarda sempre da **sud verso nord**, dall'alto, inclinata di circa **50°**. Non ruota mai.
+- Segue Babbo Natale: si vede una zona di circa 8–10 celle di larghezza, non tutta la casa.
+- Conseguenze per te:
+  - le facce dei pezzi rivolte a **nord** e il **sotto** non si vedono mai: non serve dettagliarle;
+  - i muri sul lato **sud** di una stanza coprirebbero il personaggio (vedi sezione 4).
+
+## 3. Export e pivot
+
+- Formato **FBX**, scala 1 (1 unità Blender = 1 m), trasformazioni applicate (rotazione 0, scala 1).
+- Assi: **Y in alto** in Unity; il nord della pianta è **+Z**, l'est è **+X**.
+- **Pivot di ogni modulo**: a terra (Y = 0), nell'**angolo sud-ovest** del suo ingombro.
+  Così un pezzo messo in posizione (3, 0, 5) occupa esattamente la cella (3, 5).
+- Un pezzo più grande di una cella (es. divano 2×1) ha il pivot nell'angolo sud-ovest
+  dell'ingombro intero.
+- Un file FBX per modulo, più un FBX (o il file Blender) della **casa assemblata**.
+- Casa assemblata: angolo sud-ovest della cella in basso a sinistra della pianta nell'origine
+  (0, 0, 0), pareti allineate agli assi.
+
+## 4. Muri e porte
+
+- Un muro occupa **una cella intera** (1 m di spessore), come nella pianta.
+- Altezza:
+  - muri **nord, est, ovest** di ogni stanza: altezza piena, circa **2 m**;
+  - muri **sud** e muri interni orizzontali (quelli che corrono est-ovest): **bassi, max 0,5 m**,
+    oppure tagliati, per non nascondere chi ci sta dietro.
+- Porta = apertura larga **1 cella**, senza battente (o con battente sempre aperto che non
+  esce dalla cella). Niente architrave sopra le porte dei muri bassi.
+- Niente soffitto e niente tetto.
+
+## 5. Mobili e oggetti
+
+- Ingombro a celle intere; il mobile può essere più piccolo della cella ma non uscirne.
+- Altezza libera, ma ricorda che un mobile alto copre le celle subito a nord.
+- Oggetti di gioco con cui si interagisce, da fare come pezzi **separati** dalla casa:
+  camino (1 cella, a ridosso di un muro nord), albero/punto consegna pacco, latte e biscotti
+  (su un tavolino da 1 cella), interruttore/lampada.
+
+## 6. Luci e materiali
+
+- Il gioco ha due stati: **casa al buio** (notte) e **luce accesa** (quando il bambino accende).
+  Per questo **non dipingere luci e ombre nelle texture**: l'illuminazione la fa Unity.
+- Materiali semplici: colore di base (ed eventuale texture), pensati per lo shader
+  **URP Lit**. Niente shader o nodi particolari di Blender.
+- Le lampade possono avere una parte separata (un materiale a sé) da far "accendere".
+- Stile low-poly: indicativamente sotto i 500 triangoli per modulo.
+
+## 7. Nomi dei file
+
+Tutto minuscolo, senza spazi, prefisso `mod_`, dimensioni in celle alla fine quando non è 1×1:
+
+`mod_floor.fbx`, `mod_wall.fbx`, `mod_wall_low.fbx`, `mod_wall_corner.fbx`, `mod_door.fbx`,
+`mod_fireplace.fbx`, `mod_table_2x1.fbx`, `mod_sofa_2x1.fbx`, `mod_bed_2x2.fbx`
+
+Casa assemblata: `house1.fbx`, `house2.fbx`...
+
+## 8. Lista minima dei moduli
+
+| Modulo | Ingombro |
+|---|---|
+| pavimento (1–2 varianti: legno, piastrelle) | 1×1 |
+| muro alto dritto | 1×1 |
+| muro basso dritto | 1×1 |
+| angolo di muro (alto e basso) | 1×1 |
+| muro con porta | 1×1 |
+| camino | 1×1 |
+| tavolo, divano | 2×1 |
+| letto | 2×2 o 2×1 |
+| mobili piccoli (sedia, comodino, pianta, tavolino) | 1×1 |
+
+## 9. Per chi disegna gli sprite 2D
+
+- Babbo Natale, elfi, albero di Natale (la trasformazione), bambino: sprite visti di fronte,
+  leggermente dall'alto.
+- **Pivot ai piedi** (in basso al centro). Il personaggio sta dentro una cella: largo al
+  massimo 1 cella, alto circa **1,5–1,8 celle**.
+- L'albero di Natale ha lo stesso ingombro di Babbo Natale (1 cella), perché prende il suo posto.
+- File PNG con sfondo trasparente, prefisso `char_` (personaggi) o `spr_` (oggetti).
+
+## 10. Cosa consegnare
+
+1. Gli FBX dei singoli moduli.
+2. L'FBX della casa assemblata.
+3. La pianta di testo della casa (come nella sezione 1), se è diversa dalla bozza.
+4. Le texture, se ci sono, in PNG.

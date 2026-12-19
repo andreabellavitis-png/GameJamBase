@@ -11,6 +11,7 @@ public class SantaMovement : MonoBehaviour
     public float cellsPerSecond = 6f;
 
     [SerializeField] private Timer.Timer timer;
+    [SerializeField] private AudioClip elfFoundSound;
 
     [Header("Santa Sprites")]
     [SerializeField] private Sprite front;
@@ -111,6 +112,9 @@ public class SantaMovement : MonoBehaviour
             if (elf != null)
             {
                 elf.JumpOut();
+                if (AudioManager.Instance != null)
+                    AudioManager.Instance.PlaySfx(elfFoundSound);
+
                 Debug.Log("There is an elf here! Elves found: " + HouseGame.elvesFound + " of " + HouseGame.elvesTotal);
 
                 if (HouseGame.elvesFound == HouseGame.elvesTotal)

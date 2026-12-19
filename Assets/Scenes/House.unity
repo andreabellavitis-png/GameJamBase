@@ -291,7 +291,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -780, y: -164}
+  m_AnchoredPosition: {x: -809, y: -160}
   m_SizeDelta: {x: 200, y: 80}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &12698830
@@ -1215,7 +1215,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.177568, y: 0.808284}
   m_AnchorMax: {x: 0.269987, y: 0.918651}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -14.400024, y: -3.5}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1131939502
@@ -1691,7 +1691,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 11dd11cbd3b84b69b1a8e51f4d507775, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElfBar
 --- !u!1 &1776947888
 GameObject:
@@ -1742,6 +1742,7 @@ MonoBehaviour:
   elfSpawner: {fileID: 0}
   cellsPerSecond: 6
   timer: {fileID: 12698832}
+  elfFoundSound: {fileID: 8300000, guid: c681ff4d1a9562245bd692eb30401d51, type: 3}
   front: {fileID: 8302976603263292738, guid: 3a7e161af3c76f9418e45ff4f8bf20fc, type: 3}
   back: {fileID: -8265863623045250838, guid: 3a7e161af3c76f9418e45ff4f8bf20fc, type: 3}
   left: {fileID: -778510292950860788, guid: 3a7e161af3c76f9418e45ff4f8bf20fc, type: 3}
@@ -1999,7 +2000,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1960764530
 MonoBehaviour:
   m_ObjectHideFlags: 0

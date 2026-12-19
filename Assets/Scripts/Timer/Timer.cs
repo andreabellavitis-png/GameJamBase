@@ -68,6 +68,15 @@ namespace Timer
             if (inCorso && musica) musica.UnPause();
         }
 
+        // Gives more time, for example when Santa takes the milk. It does nothing after the end.
+        public void AddTime(float seconds)
+        {
+            if (!IsRunning) return;
+
+            remainingTime += seconds;
+            testo.text = Mathf.CeilToInt(remainingTime).ToString();
+        }
+
         public void EndTimer()
         {
             if (!inCorso && remainingTime <= 0f) return;

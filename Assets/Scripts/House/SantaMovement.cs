@@ -12,6 +12,9 @@ public class SantaMovement : MonoBehaviour
     public RoomLights roomLights;
     public float cellsPerSecond = 6f;
 
+    // The seconds that the milk and cookies add to the timer.
+    public float milkBonusSeconds = 20f;
+
     // True while Santa is a Christmas tree: he cannot move or interact. RoomLights changes it.
     public bool isTree { get; private set; }
 
@@ -188,6 +191,15 @@ public class SantaMovement : MonoBehaviour
         if (cell == 'C')
         {
             if (timer == null) return;
+
+            // Santa can leave only after he found all the elves and delivered the present.
+            if (!HouseGame.HasWin())
+            {
+                Debug.Log("Santa cannot leave yet: find all the elves and deliver the present.");
+                PlayRefusedSound();
+                return;
+            }
+
             HouseGame.exitedThroughChimney = true;
             timer.EndTimer();
         }
@@ -216,6 +228,14 @@ public class SantaMovement : MonoBehaviour
         }
         else if (cell == 'P')
         {
+            // The present goes under the tree only after all the elves are found.
+            if (!HouseGame.AllElvesFound())
+            {
+                Debug.Log($"Find all the elves first: {HouseGame.elvesFound}/{HouseGame.elvesTotal}");
+                PlayRefusedSound();
+                return;
+            }
+
             HouseGame.presentDelivered = true;
             Debug.Log("Present delivered!");
         }
@@ -224,12 +244,20 @@ public class SantaMovement : MonoBehaviour
             if (cell == 'L')
             {
                 HouseGame.AddPoints(10);
+                if (timer != null) timer.AddTime(milkBonusSeconds);
                 if (AudioManager.Instance != null)
                     AudioManager.Instance.PlaySfx(pointSound);
             }
             grid.SetCell(frontX, frontY, '.');
             RemoveMarker(frontX, frontY);
         }
+    }
+
+    // The sound for an action that Santa cannot do yet.
+    void PlayRefusedSound()
+    {
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySfx(elfNotFoundSound);
     }
 
     // Removes the collected item.

@@ -37,6 +37,9 @@ public class HousePlaceholders : MonoBehaviour
     public float wallHeight = 0.6f;
     public float wallThickness = 0.1f;
 
+    // The line on the floor under a door: just above the floor, so it does not flicker with it.
+    public float doorLineHeight = 0.02f;
+
     // One copy of the wall material, shared by all the walls.
     Material wallCopy;
 
@@ -208,7 +211,11 @@ public class HousePlaceholders : MonoBehaviour
     // The step says which edge: (1, 0) right, (-1, 0) left, (0, 1) up, (0, -1) down.
     void BuildWall(int x, int y, int stepX, int stepY)
     {
-        if (!grid.HasWall(x, y, stepX, stepY))
+        // A door is a line on the floor, thin like a wall and with the same colour, but flat:
+        // it only shows where the door is. Santa walks over it.
+        bool isDoor = grid.HasDoor(x, y, stepX, stepY);
+
+        if (!isDoor && !grid.HasWall(x, y, stepX, stepY))
         {
             return;
         }
@@ -216,7 +223,8 @@ public class HousePlaceholders : MonoBehaviour
         if (chimneyArea.Contains(new Vector2Int(x, y)) &&
             chimneyArea.Contains(new Vector2Int(x + stepX, y + stepY))) return;
 
-        GameObject wall = CreateCube("Wall", x, y, 1f, wallHeight, wallHeight / 2f, new Color(0.55f, 0.55f, 0.6f));
+        float tall = isDoor ? doorLineHeight : wallHeight;
+        GameObject wall = CreateCube(isDoor ? "Door" : "Wall", x, y, 1f, tall, tall / 2f, new Color(0.55f, 0.55f, 0.6f));
 
         // Move the cube from the centre of the cell to the edge: half a cell in the direction of the step.
         wall.transform.position += new Vector3(stepX, 0f, stepY) * (grid.cellSize / 2f);

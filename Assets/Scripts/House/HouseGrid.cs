@@ -15,10 +15,12 @@ using UnityEngine;
 //   X  outside the house, nothing there                (blocked)
 //   T  object Santa can walk on, like a carpet
 //   C  chimney, where Santa starts
-//   E  elf
-//   P  place where the present is delivered
-//   L  milk and cookies (bonus time)
-//   S  cigarettes       (bonus time)
+//   P  place where the present is delivered            (blocked)
+//   L  milk and cookies (bonus time)                   (blocked until Santa takes it)
+//   S  cigarettes       (bonus time)                   (blocked until Santa takes it)
+//
+// Santa never walks on H, P, L, S: he stands next to them, looks at them and presses E.
+// The elves are not in the file: the ElfSpawner hides them in random H furniture.
 //
 // The signs between two letters are the edges of the cells:
 //   | or -   a wall: Santa cannot pass
@@ -134,7 +136,9 @@ public class HouseGrid : MonoBehaviour
         }
 
         char cell = GetCell(x, y);
-        return cell != 'M' && cell != 'H' && cell != 'X';
+
+        // Santa cannot walk on furniture, outside the house, or on the things he interacts with.
+        return cell != 'M' && cell != 'H' && cell != 'X' && cell != 'P' && cell != 'L' && cell != 'S';
     }
 
     // True if the cell is a piece of furniture where an elf can hide.

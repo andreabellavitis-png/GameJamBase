@@ -18,6 +18,11 @@ public class SantaMovement : MonoBehaviour
     void Start()
     {
         Vector2Int start = grid.FindCell('C');
+        if (start.x < 0)
+        {
+            Debug.LogError("The level file has no chimney: add a C where Santa must start.");
+            start = new Vector2Int(0, 0);
+        }
         cellX = start.x;
         cellY = start.y;
         transform.position = grid.CellToWorld(cellX, cellY);
@@ -119,7 +124,7 @@ public class SantaMovement : MonoBehaviour
         int newX = cellX + stepX;
         int newY = cellY + stepY;
 
-        if (!grid.IsWalkable(newX, newY))
+        if (!grid.CanMove(cellX, cellY, stepX, stepY))
         {
             return false;
         }

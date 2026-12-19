@@ -1,6 +1,7 @@
 using UnityEngine;
 
-// Builds a temporary house made of coloured cubes, one for each cell of the grid.
+// Builds a temporary house made of coloured cubes: a floor tile and a marker for each cell,
+// and a thin wall on each edge that has one.
 // It is only here until the real 3D models arrive: then remove this component.
 public class HousePlaceholders : MonoBehaviour
 {
@@ -10,6 +11,9 @@ public class HousePlaceholders : MonoBehaviour
     // Each cube gets a copy of it with its own colour.
     public Material cubeMaterial;
 
+    public float wallHeight = 0.6f;
+    public float wallThickness = 0.1f;
+
     void Start()
     {
         for (int y = 0; y < grid.height; y++)
@@ -17,6 +21,7 @@ public class HousePlaceholders : MonoBehaviour
             for (int x = 0; x < grid.width; x++)
             {
                 BuildCell(x, y);
+                BuildWalls(x, y);
             }
         }
     }
@@ -28,11 +33,7 @@ public class HousePlaceholders : MonoBehaviour
         // Every cell has a floor tile, with a small gap so the grid lines are visible.
         CreateCube("Floor", x, y, 0.95f, 0.1f, -0.05f, new Color(0.75f, 0.65f, 0.5f));
 
-        if (cell == '#')
-        {
-            CreateCube("Marker", x, y, 1f, 1f, 0.5f, new Color(0.55f, 0.55f, 0.6f));     // wall: grey
-        }
-        else if (cell == 'M')
+        if (cell == 'M')
         {
             CreateCube("Marker", x, y, 0.8f, 0.6f, 0.3f, new Color(0.45f, 0.28f, 0.15f)); // furniture: brown
         }
@@ -54,12 +55,58 @@ public class HousePlaceholders : MonoBehaviour
         }
     }
 
-    // Creates one cube on a cell.
-    //   cubeName  = "Floor" or "Marker": Santa removes the marker of an elf when he finds it
+    // Builds the walls around one cell.
+    void BuildWalls(int x, int y)
+    {
+        // Two cells next to each other share one edge. To build each wall only once,
+        // every cell builds its right and its top wall...
+        BuildWall(x, y, 1, 0);
+        BuildWall(x, y, 0, 1);
+
+        // ...and only the cells on the border build the left and the bottom wall.
+        if (x == 0)
+        {
+            BuildWall(x, y, -1, 0);
+        }
+        if (y == 0)
+        {
+            BuildWall(x, y, 0, -1);
+        }
+    }
+
+    // Builds a thin wall on one edge of a cell, if the map has a wall there.
+    // The step says which edge: (1, 0) right, (-1, 0) left, (0, 1) up, (0, -1) down.
+    void BuildWall(int x, int y, int stepX, int stepY)
+    {
+        if (!grid.HasWall(x, y, stepX, stepY))
+        {
+            return;
+        }
+
+        GameObject wall = CreateCube("Wall", x, y, 1f, wallHeight, wallHeight / 2f, new Color(0.55f, 0.55f, 0.6f));
+
+        // Move the cube from the centre of the cell to the edge: half a cell in the direction of the step.
+        wall.transform.position += new Vector3(stepX, 0f, stepY) * (grid.cellSize / 2f);
+
+        // Make it thin. A wall on the left or right edge is thin along X, the others along Z.
+        Vector3 size = wall.transform.localScale;
+        if (stepX != 0)
+        {
+            size.x = wallThickness;
+        }
+        else
+        {
+            size.z = wallThickness;
+        }
+        wall.transform.localScale = size;
+    }
+
+    // Creates one cube on a cell and returns it.
+    //   cubeName  = "Floor", "Marker" or "Wall": Santa removes the marker of an elf when he finds it
     //   side      = how wide it is, compared to the cell (1 = the whole cell)
     //   tall      = how tall it is
     //   centreY   = height of the centre of the cube above the floor
-    void CreateCube(string cubeName, int x, int y, float side, float tall, float centreY, Color color)
+    GameObject CreateCube(string cubeName, int x, int y, float side, float tall, float centreY, Color color)
     {
         GameObject cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
         cube.name = cubeName + " " + x + "," + y;
@@ -73,5 +120,7 @@ public class HousePlaceholders : MonoBehaviour
 
         // The grid decides where Santa can walk, so the cubes do not need colliders.
         Destroy(cube.GetComponent<Collider>());
+
+        return cube;
     }
 }

@@ -8,30 +8,36 @@ suo posto senza ritocchi.
 ## 1. La regola base: la griglia
 
 - **1 cella = 1 m × 1 m = 1 unità Unity.**
-- Ogni pezzo occupa un numero **intero** di celle (1×1, 2×1, 2×2...). Niente mezze celle.
+- Mobili e oggetti occupano un numero **intero** di celle (1×1, 2×1, 2×2...). Niente mezze celle.
+- I **muri non occupano celle**: sono pezzi sottili messi **sul bordo tra due celle**.
 - La casa ha **un solo piano**, pavimento piatto a quota 0. Niente scale o dislivelli.
-- Ogni casa (livello) è descritta da una pianta di testo, una lettera per cella.
+- Ogni casa (livello) è descritta da una pianta di testo.
   Quella del primo livello è `Assets/Data/Levels/house1.txt`:
 
 ```
-################
-#C.....#.....L.#
-#......#.......#
-#..MM..#..MM...#
-#..............#
-#......#.......#
-####.######.####
-#......#.......#
-#.E....#....M..#
-#......#.......#
-#..M.......P...#
-#......#.....E.#
-################
++-+-+-+-+-+-+-+-+-+-+
+|C . . . .|. . . L .|
++ + + + + + + + + + +
+|. . . . .|. . . . .|
++ + + + + + + + + + +
+|. . M M . . . M . .|
++ + + + + + + + + + +
+|. . . . .|. . . . .|
++-+-+ +-+-+-+-+ +-+-+
+|. E . . .|. . . M .|
++ + + + + + + + + + +
+|. . . . . . . . . .|
++ + + + + + + + + + +
+|. . M . .|. . P . .|
++ + + + + + + + + + +
+|. . . . .|. . . E .|
++-+-+-+-+-+-+-+-+-+-+
 ```
+
+Le **lettere** sono le celle:
 
 | Lettera | Significato | Si cammina? |
 |---|---|---|
-| `#` | muro | no |
 | `M` | mobile (tavolo, divano, letto...) | no |
 | `.` | pavimento libero | sì |
 | `C` | camino, punto di partenza | sì |
@@ -39,7 +45,15 @@ suo posto senza ritocchi.
 | `P` | punto dove si consegna il pacco | sì |
 | `L` | latte e biscotti | sì |
 
-La pianta è una bozza: puoi proporne una diversa, basta che resti una griglia di lettere.
+I **segni tra due lettere** sono i bordi delle celle:
+
+| Segno | Significato |
+|---|---|
+| `\|` oppure `-` | muro: non si passa |
+| spazio | niente: si passa. Una porta è un bordo senza muro |
+| `+` | incrocio della griglia, serve solo a tenere allineato il disegno |
+
+La pianta è una bozza: puoi proporne una diversa, basta che resti nello stesso formato.
 L'alto del file è il **nord** (lontano dalla camera), il basso è il **sud** (vicino alla camera).
 
 ## 2. La telecamera
@@ -58,23 +72,31 @@ L'alto del file è il **nord** (lontano dalla camera), il basso è il **sud** (v
 
 - Formato **FBX**, scala 1 (1 unità Blender = 1 m), trasformazioni applicate (rotazione 0, scala 1).
 - Assi: **Y in alto** in Unity; il nord della pianta è **+Z**, l'est è **+X**.
-- **Pivot di ogni modulo**: a terra (Y = 0), nell'**angolo sud-ovest** del suo ingombro.
+- **Pivot di pavimenti, mobili e oggetti**: a terra (Y = 0), nell'**angolo sud-ovest** del suo ingombro.
   Così un pezzo messo in posizione (3, 0, 5) occupa esattamente la cella (3, 5).
 - Un pezzo più grande di una cella (es. divano 2×1) ha il pivot nell'angolo sud-ovest
   dell'ingombro intero.
 - Un file FBX per modulo, più un FBX (o il file Blender) della **casa assemblata**.
 - Casa assemblata: angolo sud-ovest della cella in basso a sinistra della pianta nell'origine
-  (0, 0, 0), pareti allineate agli assi.
+  (0, 0, 0), pareti allineate agli assi. I muri del perimetro stanno sulla linea esterna della griglia.
 
 ## 4. Muri e porte
 
-- Un muro occupa **una cella intera** (1 m di spessore), come nella pianta.
+- Un muro è un pezzo **lungo 1 m e sottile: spessore massimo 0,2 m**. Sta **a cavallo della
+  linea tra due celle**, metà spessore da una parte e metà dall'altra, e non deve invadere
+  lo spazio dove stanno i personaggi.
+- **Pivot del muro**: a terra (Y = 0), al **centro** del pezzo (a metà lunghezza e a metà
+  spessore). È l'unica eccezione alla regola del pivot nell'angolo.
+- Modella il muro **lungo l'asse X** (est-ovest): per i muri nord-sud lo ruotiamo noi di 90°.
 - Altezza:
-  - muri **nord, est, ovest** di ogni stanza: altezza piena, circa **2 m**;
-  - muri **sud** e muri interni orizzontali (quelli che corrono est-ovest): **bassi, max 0,5 m**,
-    oppure tagliati, per non nascondere chi ci sta dietro.
-- Porta = apertura larga **1 cella**, senza battente (o con battente sempre aperto che non
-  esce dalla cella). Niente architrave sopra le porte dei muri bassi.
+  - muri **nord, est, ovest** del perimetro: altezza piena, circa **2 m**;
+  - muro **sud** del perimetro e muri interni che corrono est-ovest: **bassi, max 0,5 m**,
+    per non nascondere chi ci sta dietro.
+- Agli incroci i muri si toccano di testa: serve un **pilastrino** d'angolo (circa 0,2 × 0,2 m,
+  pivot al centro) per chiudere il buco.
+- Porta = un bordo **senza muro**, largo 1 cella. Se vuoi una cornice o un battente, falli
+  come pezzo a parte da mettere sul bordo, con il battente sempre aperto. Niente architrave
+  sopra le porte dei muri bassi.
 - Niente soffitto e niente tetto.
 
 ## 5. Mobili e oggetti
@@ -82,7 +104,7 @@ L'alto del file è il **nord** (lontano dalla camera), il basso è il **sud** (v
 - Ingombro a celle intere; il mobile può essere più piccolo della cella ma non uscirne.
 - Altezza libera, ma ricorda che un mobile alto copre le celle subito a nord.
 - Oggetti di gioco con cui si interagisce, da fare come pezzi **separati** dalla casa:
-  camino (1 cella, a ridosso di un muro nord), albero/punto consegna pacco, latte e biscotti
+  camino (1 cella, appoggiato a un muro nord), albero/punto consegna pacco, latte e biscotti
   (su un tavolino da 1 cella), interruttore/lampada.
 
 ## 6. Luci e materiali
@@ -98,7 +120,7 @@ L'alto del file è il **nord** (lontano dalla camera), il basso è il **sud** (v
 
 Tutto minuscolo, senza spazi, prefisso `mod_`, dimensioni in celle alla fine quando non è 1×1:
 
-`mod_floor.fbx`, `mod_wall.fbx`, `mod_wall_low.fbx`, `mod_wall_corner.fbx`, `mod_door.fbx`,
+`mod_floor.fbx`, `mod_wall.fbx`, `mod_wall_low.fbx`, `mod_pillar.fbx`, `mod_door_frame.fbx`,
 `mod_fireplace.fbx`, `mod_table_2x1.fbx`, `mod_sofa_2x1.fbx`, `mod_bed_2x2.fbx`
 
 Casa assemblata: `house1.fbx`, `house2.fbx`...
@@ -108,10 +130,10 @@ Casa assemblata: `house1.fbx`, `house2.fbx`...
 | Modulo | Ingombro |
 |---|---|
 | pavimento (1–2 varianti: legno, piastrelle) | 1×1 |
-| muro alto dritto | 1×1 |
-| muro basso dritto | 1×1 |
-| angolo di muro (alto e basso) | 1×1 |
-| muro con porta | 1×1 |
+| muro alto | lungo 1 m, sul bordo |
+| muro basso | lungo 1 m, sul bordo |
+| pilastrino d'angolo (alto e basso) | sull'incrocio |
+| cornice di porta (facoltativa) | lunga 1 m, sul bordo |
 | camino | 1×1 |
 | tavolo, divano | 2×1 |
 | letto | 2×2 o 2×1 |

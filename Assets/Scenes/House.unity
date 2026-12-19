@@ -346,7 +346,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Timer.Timer
   testo: {fileID: 12698830}
   durata: 60
-  canzone: {fileID: 0}
+  canzone: {fileID: 8300000, guid: 938a3e9675cf24547a1231782d1fd948, type: 3}
   onFine:
     m_PersistentCalls:
       m_Calls:
@@ -515,6 +515,7 @@ MonoBehaviour:
   grid: {fileID: 1877258799}
   angle: 55
   margin: 1
+  wallHeight: 0.6
 --- !u!1001 &639899014
 PrefabInstance:
   m_ObjectHideFlags: 0

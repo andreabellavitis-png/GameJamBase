@@ -48,6 +48,7 @@ namespace Timer
             {
                 musica = gameObject.AddComponent<AudioSource>();
                 musica.playOnAwake = false;
+                musica.loop = true;
                 if (AudioManager.Instance != null)
                     musica.outputAudioMixerGroup = AudioManager.Instance.gruppoMusica;
             }

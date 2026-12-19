@@ -11,11 +11,29 @@ public class HousePlaceholders : MonoBehaviour
     // Each cube gets a copy of it with its own colour.
     public Material cubeMaterial;
 
+    // The real materials, with a texture. If one is empty, the coloured cubes are used instead.
+    public Material wallMaterial;
+    public Material floorMaterial;
+
+    // How many cells one copy of the floor texture covers. A bigger number makes the planks bigger.
+    public float floorTextureCells = 2f;
+
     public float wallHeight = 0.6f;
     public float wallThickness = 0.1f;
 
+    // One copy of the wall material, shared by all the walls.
+    Material wallCopy;
+
     void Start()
     {
+        if (wallMaterial != null)
+        {
+            // A wall is one cell wide but less than one cell tall: show only a part of the texture
+            // in height, so the bricks are not squashed.
+            wallCopy = new Material(wallMaterial);
+            wallCopy.mainTextureScale = new Vector2(1f, wallHeight / grid.cellSize);
+        }
+
         for (int y = 0; y < grid.height; y++)
         {
             for (int x = 0; x < grid.width; x++)
@@ -35,8 +53,15 @@ public class HousePlaceholders : MonoBehaviour
             return; // outside the house: nothing to build
         }
 
-        // Every cell has a floor tile, with a small gap so the grid lines are visible.
-        CreateCube("Floor", x, y, 0.95f, 0.1f, -0.05f, new Color(0.75f, 0.65f, 0.5f));
+        if (floorMaterial != null)
+        {
+            CreateFloor(x, y);
+        }
+        else
+        {
+            // No floor material: a coloured tile, with a small gap so the grid lines are visible.
+            CreateCube("Floor", x, y, 0.95f, 0.1f, -0.05f, new Color(0.75f, 0.65f, 0.5f));
+        }
 
         if (cell == 'M')
         {
@@ -116,6 +141,33 @@ public class HousePlaceholders : MonoBehaviour
             size.z = wallThickness;
         }
         wall.transform.localScale = size;
+
+        if (wallCopy != null)
+        {
+            wall.GetComponent<Renderer>().sharedMaterial = wallCopy;
+        }
+    }
+
+    // Creates the floor of one cell: a flat square with the floor texture.
+    void CreateFloor(int x, int y)
+    {
+        GameObject floor = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        floor.name = "Floor " + x + "," + y;
+        floor.transform.SetParent(transform);
+        floor.transform.position = grid.CellToWorld(x, y);
+
+        // A quad stands up like a wall: turn it so it lies on the ground and looks up.
+        floor.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+        floor.transform.localScale = new Vector3(grid.cellSize, grid.cellSize, 1f);
+
+        // Each cell shows a different part of the texture, so the drawing continues
+        // from one cell to the next instead of repeating in every cell.
+        Renderer floorRenderer = floor.GetComponent<Renderer>();
+        floorRenderer.material = floorMaterial;
+        floorRenderer.material.mainTextureScale = new Vector2(1f, 1f) / floorTextureCells;
+        floorRenderer.material.mainTextureOffset = new Vector2(x, y) / floorTextureCells;
+
+        Destroy(floor.GetComponent<Collider>());
     }
 
     // Creates one cube on a cell and returns it.

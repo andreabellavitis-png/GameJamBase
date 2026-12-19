@@ -13,10 +13,11 @@ public class SantaMovement : MonoBehaviour
     public float cellsPerSecond = 6f;
 
     // True while Santa is a Christmas tree: he cannot move or interact. RoomLights changes it.
-    public bool isTree;
+    public bool isTree { get; private set; }
 
     [SerializeField] private Timer.Timer timer;
     [SerializeField] private AudioClip elfFoundSound;
+    [SerializeField] private AudioClip elfNotFoundSound;
 
     // One sound for each H furniture, in the order of HidingPlace.id (the Console shows the numbers).
     // Where a sound is missing, elfFoundSound is used.
@@ -29,8 +30,16 @@ public class SantaMovement : MonoBehaviour
     [SerializeField] private Sprite back;
     [SerializeField] private Sprite left;
     [SerializeField] private Sprite right;
+    [SerializeField] private Sprite treeSprite;
+    [SerializeField] private AudioClip transformationSound;
+    [SerializeField] private AudioClip footstepLoop;
+    [SerializeField] private AudioClip pointSound;
+
+    private AudioSource footsteps;
+    private Vector3 previousPosition;
 
     private SpriteRenderer spriteRenderer;
+    private Sprite previousSprite;
 
     // The cell Santa is on (or is walking to).
     public int cellX;
@@ -58,6 +67,13 @@ public class SantaMovement : MonoBehaviour
         cellX = start.x;
         cellY = start.y;
         transform.position = grid.CellToWorld(cellX, cellY);
+        previousPosition = transform.position;
+        footsteps = gameObject.AddComponent<AudioSource>();
+        footsteps.playOnAwake = false;
+        footsteps.loop = true;
+        footsteps.clip = footstepLoop;
+        if (AudioManager.Instance != null)
+            footsteps.outputAudioMixerGroup = AudioManager.Instance.gruppoSfx;
 
         // No spawner linked in the Inspector: create one, so the game works anyway.
         if (elfSpawner == null)
@@ -78,8 +94,41 @@ public class SantaMovement : MonoBehaviour
 
         // Hide the elves, then start the game with the number of elves really created.
         elfSpawner.SpawnElves();
+        foreach (Elf elf in elfSpawner.elves)
+        {
+            HidingPlace place = elf.hidingPlace;
+            if (elfSoundsByFurniture != null && place.id < elfSoundsByFurniture.Length)
+                place.foundSound = elfSoundsByFurniture[place.id];
+
+            if (place.foundSound == null)
+            {
+                Debug.LogWarning($"Doppiaggio mancante per il mobile {place.id}. Uso quello generico.");
+                place.foundSound = elfFoundSound;
+            }
+
+            if (place.foundSound != null) place.foundSound.LoadAudioData();
+        }
+
         HouseGame.StartGame(elfSpawner.elves.Count);
         Debug.Log("Elves hidden in the house: " + HouseGame.elvesTotal);
+    }
+
+    public void SetTree(bool active)
+    {
+        if (isTree == active) return;
+
+        isTree = active;
+        if (active)
+        {
+            previousSprite = spriteRenderer.sprite;
+            spriteRenderer.sprite = treeSprite;
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlaySfx(transformationSound);
+        }
+        else
+        {
+            spriteRenderer.sprite = previousSprite;
+        }
     }
 
     void Update()
@@ -95,6 +144,20 @@ public class SantaMovement : MonoBehaviour
         {
             ReadKeys();
         }
+    }
+
+    void LateUpdate()
+    {
+        // Keep the loop playing between consecutive cells.
+        bool walking = isMoving || transform.position != previousPosition;
+        previousPosition = transform.position;
+        if (isTree || Time.timeScale == 0f || (timer != null && !timer.IsRunning))
+            walking = false;
+
+        if (walking && !footsteps.isPlaying && footstepLoop != null)
+            footsteps.Play();
+        else if (!walking && footsteps.isPlaying)
+            footsteps.Stop();
     }
 
     // Slides Santa towards the centre of the target cell.
@@ -135,16 +198,10 @@ public class SantaMovement : MonoBehaviour
             if (elf != null)
             {
                 bool lastElf = HouseGame.elvesFound + 1 == HouseGame.elvesTotal;
-                // The sound of the furniture where the elf was hidden.
-                AudioClip sound = elfFoundSound;
-                int furnitureId = elf.hidingPlace.id;
-                if (elfSoundsByFurniture != null && furnitureId < elfSoundsByFurniture.Length && elfSoundsByFurniture[furnitureId] != null)
-                {
-                    sound = elfSoundsByFurniture[furnitureId];
-                }
+                AudioClip sound = elf.hidingPlace.foundSound;
                 elf.JumpOut(lastElf ? giftElfSprite : elfSprite, sound);
 
-                Debug.Log("There is an elf here! Elves found: " + HouseGame.elvesFound + " of " + HouseGame.elvesTotal);
+                Debug.Log($"Mobile {elf.hidingPlace.id} | {sound?.name} | Elfi {HouseGame.elvesFound}/{HouseGame.elvesTotal}");
 
                 if (HouseGame.elvesFound == HouseGame.elvesTotal)
                 {
@@ -153,7 +210,8 @@ public class SantaMovement : MonoBehaviour
             }
             else
             {
-                Debug.Log("No elf here.");
+                if (AudioManager.Instance != null)
+                    AudioManager.Instance.PlaySfx(elfNotFoundSound);
             }
         }
         else if (cell == 'P')
@@ -163,13 +221,18 @@ public class SantaMovement : MonoBehaviour
         }
         else if (cell == 'L' || cell == 'S')
         {
-            if (cell == 'L') HouseGame.AddPoints(10);
+            if (cell == 'L')
+            {
+                HouseGame.AddPoints(10);
+                if (AudioManager.Instance != null)
+                    AudioManager.Instance.PlaySfx(pointSound);
+            }
             grid.SetCell(frontX, frontY, '.');
             RemoveMarker(frontX, frontY);
         }
     }
 
-    // Removes the placeholder cube of a cell, if there is one.
+    // Removes the collected item.
     void RemoveMarker(int x, int y)
     {
         GameObject marker = GameObject.Find("Marker " + x + "," + y);

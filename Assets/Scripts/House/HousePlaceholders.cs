@@ -14,6 +14,7 @@ public class HousePlaceholders : MonoBehaviour
     // The real materials, with a texture. If one is empty, the coloured cubes are used instead.
     public Material wallMaterial;
     public Material floorMaterial;
+    [SerializeField] private Sprite milkAndCookiesSprite;
 
     // How many cells one copy of the floor texture covers: along the planks (X) and across them (Z).
     // The texture has 8 planks. A bigger number makes the planks longer (X) or wider (Z).
@@ -96,7 +97,12 @@ public class HousePlaceholders : MonoBehaviour
         }
         else if (cell == 'L')
         {
-            CreateCube("Marker", x, y, 0.4f, 0.3f, 0.15f, Color.white);                   // milk and cookies: white
+            GameObject item = new GameObject("Marker " + x + "," + y);
+            item.transform.SetParent(transform);
+            item.transform.position = grid.CellToWorld(x, y) + Vector3.up * 0.35f;
+            item.transform.localScale = Vector3.one * (0.8f * grid.cellSize);
+            item.AddComponent<SpriteRenderer>().sprite = milkAndCookiesSprite;
+            item.AddComponent<SpriteBillboard>();
         }
     }
 

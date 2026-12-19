@@ -35,7 +35,6 @@ public class RoomLights : MonoBehaviour
     // The room with the light flickering or on. -1 = all the lights are off.
     int activeRoom = -1;
 
-    GameObject tree;
     float treeTime;
 
     IEnumerator Start()
@@ -44,15 +43,6 @@ public class RoomLights : MonoBehaviour
 
         FindRooms();
         Debug.Log("Rooms with a light: " + lights.Count);
-
-        // The placeholder of the Christmas tree: a green pole on Santa.
-        tree = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-        Destroy(tree.GetComponent<Collider>());
-        tree.transform.SetParent(santa.transform);
-        tree.transform.localPosition = new Vector3(0f, 0.6f, 0f);
-        tree.transform.localScale = new Vector3(0.5f, 0.6f, 0.5f);
-        tree.GetComponent<Renderer>().material.color = new Color(0f, 0.5f, 0f);
-        SetTree(false);
 
         float wait = firstWait;
         float nextLightTime = Time.time + wait;
@@ -100,14 +90,14 @@ public class RoomLights : MonoBehaviour
 
     void Update()
     {
-        if (tree == null || Time.timeScale == 0f)
+        if (Time.timeScale == 0f || (timer != null && !timer.IsRunning))
         {
             return;
         }
 
         if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            SetTree(true);
+            santa.SetTree(true);
             treeTime = treeSeconds;
         }
 
@@ -115,20 +105,7 @@ public class RoomLights : MonoBehaviour
         treeTime -= Time.deltaTime;
         if (santa.isTree && treeTime <= 0f && activeRoom == -1)
         {
-            SetTree(false);
-        }
-    }
-
-    // Turns Santa into a Christmas tree, or back to normal.
-    void SetTree(bool isTree)
-    {
-        santa.isTree = isTree;
-
-        // Show only the tree, or everything but the tree.
-        Renderer treeRenderer = tree.GetComponent<Renderer>();
-        foreach (Renderer santaRenderer in santa.GetComponentsInChildren<Renderer>())
-        {
-            santaRenderer.enabled = (santaRenderer == treeRenderer) == isTree;
+            santa.SetTree(false);
         }
     }
 

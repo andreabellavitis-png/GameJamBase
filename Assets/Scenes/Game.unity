@@ -285,7 +285,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49ee93a9e1946274aa8fe0378db3ec61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicaDiScena
-  musica: {fileID: 8300000, guid: 3016d34e8da6dc44885666bf820ed756, type: 3}
+  musica: {fileID: 0}
   dissolvenza: 1
 --- !u!4 &314413771
 Transform:
@@ -1539,9 +1539,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbdc94b78c541974bb5680bb9b3ea7a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundController
-  sfondi:
-  - {fileID: 21300000, guid: 6fb18acbe261bc54cae9ef51d096d7e9, type: 3}
-  - {fileID: 21300000, guid: 98301bd76b234bf4f84571002f5710fd, type: 3}
+  sfondi: []
   dissolvenza: 0.5
   ordine: -100
 --- !u!4 &2006121437
@@ -1645,13 +1643,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d48831dbd848f6e4ea1e7ca8523b38ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterDisplay
-  personaggi:
-  - nome: Personaggio A
-    sprite: {fileID: 21300000, guid: 444ba9e3453e08a439a7eb086072b5ba, type: 3}
-    posizione: 0
-  - nome: Personaggio B
-    sprite: {fileID: 21300000, guid: edcc78c96b1215940b0a40721220506b, type: 3}
-    posizione: 2
+  personaggi: []
   dissolvenza: 0.3
   distanzaLaterale: 5
   altezza: 0.5

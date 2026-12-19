@@ -21,11 +21,14 @@ Per provare: apri `Assets/Scenes/MainMenu.unity` e premi Play.
 
 ## 2. Prima cosa da fare a inizio jam
 
-1. Cancella i placeholder: in `Art/Sprites`, `Art/Backgrounds`, `Art/UI`, `Audio/Music`, `Audio/SFX`
-   tutto ciò che contiene `test`, più `char_prova_a/b`, `spr_quadrato`, `spr_diretto_2x2`.
-   (Dopo, nella scena `Game` alcuni campi risulteranno "Missing": si riempiono ai punti 3-5.)
-2. Cambia il titolo: scena `MainMenu` > `MenuUI/Titolo`.
-3. Dai agli altri la tabella dei prefissi (sezione 3) e il modello del CSV (sezione 4).
+Immagini e audio di prova sono già stati eliminati: le cartelle degli asset sono vuote, e nella scena
+`Game` le liste `Sfondi` e `Personaggi` e la musica sono vuote (si riempiono alle sezioni 5 e 7).
+L'unico contenuto finto rimasto è `Assets/Data/dialoghi.csv` ("Riga di prova"), tenuto come modello
+finché non arriva quello vero.
+
+1. Cambia il titolo: scena `MainMenu` > `MenuUI/Titolo`.
+2. Dai agli altri la tabella dei prefissi (sezione 3) e il modello del CSV (sezione 4).
+3. Quando arriva il primo CSV vero, segui la sezione 4 (compreso `Id Iniziale`).
 
 ## 3. Arriva un'immagine o un audio
 

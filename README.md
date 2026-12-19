@@ -1,7 +1,8 @@
 # GameJamBase
 
 Scheletro per un gioco 2D narrativo. Unity 6000.3.28f1 (URP 2D), nuovo Input System.
-Tutti gli asset nel repo sono placeholder (quadrati colorati, toni, "Riga di prova"): vanno sostituiti.
+Le cartelle degli asset sono vuote; l'unico contenuto finto è `Data/dialoghi.csv` ("Riga di prova"), da sostituire.
+Guida passo per passo: [GUIDA.md](GUIDA.md).
 
 ## Cartelle (sotto `Assets/`)
 

@@ -1689,11 +1689,11 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 4be802e1eac09984482b94838e7d5208, type: 3}
   - {fileID: 8300000, guid: 27d837428e1a06c41a8dfa55b3500dc7, type: 3}
   - {fileID: 8300000, guid: 57c2a52349b7d6647a5dcd1478ca0cd0, type: 3}
-  - {fileID: 8300000, guid: 8f8954e9c8c1ca54c9b8de2e59988f14, type: 3}
-  - {fileID: 8300000, guid: b9de1401efcde4840aa0399708278454, type: 3}
   - {fileID: 8300000, guid: c9a91010b3da4bf469629051fa9e1f9a, type: 3}
-  - {fileID: 8300000, guid: f0d23d9d4ad4ed646a7824d113491c6d, type: 3}
+  - {fileID: 8300000, guid: b9de1401efcde4840aa0399708278454, type: 3}
+  - {fileID: 8300000, guid: 8f8954e9c8c1ca54c9b8de2e59988f14, type: 3}
   - {fileID: 8300000, guid: 723207ccca3f5e74da6c3cd98b445009, type: 3}
+  - {fileID: 8300000, guid: f0d23d9d4ad4ed646a7824d113491c6d, type: 3}
   elfSprite: {fileID: -7900718440380952237, guid: fd21bdbe419c22d4c8bc8fd0cb02dd19, type: 3}
   giftElfSprite: {fileID: 4421856224100287187, guid: fd21bdbe419c22d4c8bc8fd0cb02dd19, type: 3}
   front: {fileID: 8302976603263292738, guid: 3a7e161af3c76f9418e45ff4f8bf20fc, type: 3}
@@ -1881,6 +1881,232 @@ MonoBehaviour:
   wallMaterial: {fileID: 2100000, guid: ca502030716d9deda9a4095ca69e5b44, type: 2}
   floorMaterial: {fileID: 2100000, guid: 65ae5ad3475a2e3b795a72464aa82bff, type: 2}
   milkAndCookiesSprite: {fileID: -2296296939215264365, guid: 2a2b90fc84601174dab89f1e95c6926f, type: 3}
+  chimneySprite: {fileID: 7261200199013500, guid: 2ae00eac3d52b54469b700f5436feef5, type: 3}
+  props:
+  - nome: Lavanderia - Lavatrice
+    sprite: {fileID: 1546500061324650366, guid: 8e5ac641885a66d469fa8f590b506a6a, type: 3}
+    x: 6
+    y: 2
+    width: 2
+    height: 2
+    rotate90: 0
+  - nome: Lavanderia - Scaffale
+    sprite: {fileID: 1892635759435019593, guid: 8e5ac641885a66d469fa8f590b506a6a, type: 3}
+    x: 0
+    y: 0
+    width: 1
+    height: 2
+    rotate90: 0
+  - nome: Lavanderia - Scaffale alto
+    sprite: {fileID: 1892635759435019593, guid: 8e5ac641885a66d469fa8f590b506a6a, type: 3}
+    x: 0
+    y: 2
+    width: 1
+    height: 2
+    rotate90: 0
+  - nome: Lavanderia - Pensile
+    sprite: {fileID: 1892635759435019593, guid: 8e5ac641885a66d469fa8f590b506a6a, type: 3}
+    x: 1
+    y: 3
+    width: 2
+    height: 1
+    rotate90: 1
+  - nome: Lavanderia - Mobile
+    sprite: {fileID: 7768035255193848536, guid: 8e5ac641885a66d469fa8f590b506a6a, type: 3}
+    x: 1
+    y: 0
+    width: 1
+    height: 1
+    rotate90: 0
+  - nome: Lavanderia - Cesto
+    sprite: {fileID: -2573881010625372774, guid: 8e5ac641885a66d469fa8f590b506a6a, type: 3}
+    x: 2
+    y: 0
+    width: 1
+    height: 1
+    rotate90: 0
+  - nome: Lavanderia - Scatola
+    sprite: {fileID: 7768035255193848536, guid: 8e5ac641885a66d469fa8f590b506a6a, type: 3}
+    x: 4
+    y: 0
+    width: 1
+    height: 1
+    rotate90: 0
+  - nome: Cucina - Forno
+    sprite: {fileID: 7478527345278629562, guid: 106e4d0f9e82c164385885da0066c90f, type: 3}
+    x: 8
+    y: 0
+    width: 2
+    height: 5
+    rotate90: 0
+  - nome: Cucina - Tavolo
+    sprite: {fileID: -2187725457085929982, guid: 106e4d0f9e82c164385885da0066c90f, type: 3}
+    x: 11
+    y: 6
+    width: 2
+    height: 3
+    rotate90: 0
+  - nome: Garage - Auto
+    sprite: {fileID: -6821315437079612924, guid: 6bfc2b4ce44f1eb4e90190246efd5b78, type: 3}
+    x: 1
+    y: 6
+    width: 5
+    height: 3
+    rotate90: 0
+  - nome: Studio - Scrivania
+    sprite: {fileID: -864564526630047452, guid: 3f700d09c0f9a01488c0bfcbdee7eede, type: 3}
+    x: 15
+    y: 0
+    width: 4
+    height: 2
+    rotate90: 0
+  - nome: Studio - Scaffale
+    sprite: {fileID: 2995204661995699957, guid: 3f700d09c0f9a01488c0bfcbdee7eede, type: 3}
+    x: 19
+    y: 4
+    width: 1
+    height: 2
+    rotate90: 0
+  - nome: Studio - Mobile
+    sprite: {fileID: 8309444103530341156, guid: 3f700d09c0f9a01488c0bfcbdee7eede, type: 3}
+    x: 14
+    y: 4
+    width: 1
+    height: 2
+    rotate90: 0
+  - nome: Cameretta - Cesta
+    sprite: {fileID: 8871761067637132956, guid: 3f700d09c0f9a01488c0bfcbdee7eede, type: 3}
+    x: 20
+    y: 0
+    width: 2
+    height: 2
+    rotate90: 1
+  - nome: Cameretta - Letto
+    sprite: {fileID: -6924497247418428842, guid: 3f700d09c0f9a01488c0bfcbdee7eede, type: 3}
+    x: 23
+    y: 2
+    width: 3
+    height: 2
+    rotate90: 0
+  - nome: Cameretta - Armadio
+    sprite: {fileID: -2506839381131364303, guid: 3f700d09c0f9a01488c0bfcbdee7eede, type: 3}
+    x: 23
+    y: 7
+    width: 2
+    height: 1
+    rotate90: 0
+  - nome: Camera - Letto
+    sprite: {fileID: -5364072457018741284, guid: 095c3326e61757c449393fded85a0614, type: 3}
+    x: 22
+    y: 10
+    width: 4
+    height: 3
+    rotate90: 0
+  - nome: Camera - Armadio
+    sprite: {fileID: 4845334807911749973, guid: 095c3326e61757c449393fded85a0614, type: 3}
+    x: 22
+    y: 15
+    width: 3
+    height: 1
+    rotate90: 0
+  - nome: Ingresso - Appendiabiti
+    sprite: {fileID: 7261200199020228, guid: 3f700d09c0f9a01488c0bfcbdee7eede, type: 3}
+    x: 6
+    y: 20
+    width: 1
+    height: 1
+    rotate90: 0
+  - nome: Ingresso - Cassettiera
+    sprite: {fileID: 7261200199020192, guid: 3f700d09c0f9a01488c0bfcbdee7eede, type: 3}
+    x: 4
+    y: 20
+    width: 2
+    height: 2
+    rotate90: 0
+  - nome: Ripostiglio - Armadio
+    sprite: {fileID: -4413667863553998387, guid: 3f700d09c0f9a01488c0bfcbdee7eede, type: 3}
+    x: 4
+    y: 10
+    width: 4
+    height: 2
+    rotate90: 0
+  - nome: Camera - Cassaforte
+    sprite: {fileID: -3296414047924609606, guid: 095c3326e61757c449393fded85a0614, type: 3}
+    x: 20
+    y: 15
+    width: 1
+    height: 1
+    rotate90: 0
+  - nome: Salotto - Libreria
+    sprite: {fileID: 7261200199012101, guid: 2ae00eac3d52b54469b700f5436feef5, type: 3}
+    x: 13
+    y: 10
+    width: 5
+    height: 2
+    rotate90: 0
+  - nome: Salotto - Divano
+    sprite: {fileID: 7261200199012000, guid: 2ae00eac3d52b54469b700f5436feef5, type: 3}
+    x: 9
+    y: 13
+    width: 7
+    height: 2
+    rotate90: 0
+  - nome: Salotto - Angolo
+    sprite: {fileID: 7261200199012031, guid: 2ae00eac3d52b54469b700f5436feef5, type: 3}
+    x: 9
+    y: 15
+    width: 2
+    height: 2
+    rotate90: 0
+  - nome: Salotto - Tavolino
+    sprite: {fileID: 7261200199012068, guid: 2ae00eac3d52b54469b700f5436feef5, type: 3}
+    x: 12
+    y: 16
+    width: 2
+    height: 2
+    rotate90: 0
+  - nome: Salotto - TV
+    sprite: {fileID: 7261200199012196, guid: 2ae00eac3d52b54469b700f5436feef5, type: 3}
+    x: 10
+    y: 21
+    width: 4
+    height: 1
+    rotate90: 0
+  - nome: Bagno - Lavabo
+    sprite: {fileID: 7261200199012165, guid: 2ae00eac3d52b54469b700f5436feef5, type: 3}
+    x: 19
+    y: 21
+    width: 2
+    height: 1
+    rotate90: 0
+  - nome: Bagno - Doccia
+    sprite: {fileID: 7261200199012134, guid: 2ae00eac3d52b54469b700f5436feef5, type: 3}
+    x: 23
+    y: 19
+    width: 3
+    height: 3
+    rotate90: 0
+  - nome: Salotto - Albero di Natale
+    sprite: {fileID: 7261200199013501, guid: 2ae00eac3d52b54469b700f5436feef5, type: 3}
+    x: 8
+    y: 21
+    width: 1
+    height: 1
+    rotate90: 0
+  - nome: Bagno - Tappeto
+    sprite: {fileID: 7261200199013502, guid: 2ae00eac3d52b54469b700f5436feef5, type: 3}
+    x: 19
+    y: 18
+    width: 2
+    height: 2
+    rotate90: 0
+  - nome: Ingresso - Tappeto
+    sprite: {fileID: 7261200199013502, guid: 2ae00eac3d52b54469b700f5436feef5, type: 3}
+    x: 4
+    y: 16
+    width: 1
+    height: 2
+    rotate90: 1
   floorTextureCellsX: 12
   floorTextureCellsZ: 4
   wallHeight: 0.6

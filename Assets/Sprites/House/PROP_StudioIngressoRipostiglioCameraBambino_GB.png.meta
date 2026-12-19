@@ -1,0 +1,455 @@
+fileFormatVersion: 2
+guid: 3f700d09c0f9a01488c0bfcbdee7eede
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6460361647974879556
+    second: PROP_StudioIngressoRipostiglioCameraBambino_GB_0
+  - first:
+      213: -8922520907694004449
+    second: PROP_StudioIngressoRipostiglioCameraBambino_GB_1
+  - first:
+      213: -7054425445350383954
+    second: PROP_StudioIngressoRipostiglioCameraBambino_GB_2
+  - first:
+      213: -4413667863553998387
+    second: PROP_StudioIngressoRipostiglioCameraBambino_GB_3
+  - first:
+      213: -7508590877821779328
+    second: PROP_StudioIngressoRipostiglioCameraBambino_GB_4
+  - first:
+      213: 2995204661995699957
+    second: PROP_StudioIngressoRipostiglioCameraBambino_GB_5
+  - first:
+      213: -2506839381131364303
+    second: PROP_StudioIngressoRipostiglioCameraBambino_GB_6
+  - first:
+      213: 8309444103530341156
+    second: PROP_StudioIngressoRipostiglioCameraBambino_GB_7
+  - first:
+      213: -6924497247418428842
+    second: PROP_StudioIngressoRipostiglioCameraBambino_GB_8
+  - first:
+      213: -864564526630047452
+    second: PROP_StudioIngressoRipostiglioCameraBambino_GB_9
+  - first:
+      213: 8871761067637132956
+    second: PROP_StudioIngressoRipostiglioCameraBambino_GB_10
+  - first:
+      213: 7261200199020192
+    second: Cassettiera
+  - first:
+      213: 7261200199020228
+    second: Appendiabiti
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Cassettiera
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 929
+        width: 106
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ae618ae50cc91000800000000000000
+      internalID: 7261200199020192
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Appendiabiti
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 940
+        width: 79
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ce618ae50cc91000800000000000000
+      internalID: 7261200199020228
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_StudioIngressoRipostiglioCameraBambino_GB_0
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 873
+        width: 10
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbe66e34f4f2856a0800000000000000
+      internalID: -6460361647974879556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_StudioIngressoRipostiglioCameraBambino_GB_1
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 745
+        width: 103
+        height: 231
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1727eb0286dc2480800000000000000
+      internalID: -8922520907694004449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_StudioIngressoRipostiglioCameraBambino_GB_2
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 918
+        width: 196
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaed963fe65a91e90800000000000000
+      internalID: -7054425445350383954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_StudioIngressoRipostiglioCameraBambino_GB_3
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 583
+        width: 202
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc18e4476708fb2c0800000000000000
+      internalID: -4413667863553998387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_StudioIngressoRipostiglioCameraBambino_GB_4
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 663
+        width: 43
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 082c1bbf0602cc790800000000000000
+      internalID: -7508590877821779328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_StudioIngressoRipostiglioCameraBambino_GB_5
+      rect:
+        serializedVersion: 2
+        x: 1409
+        y: 162
+        width: 108
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fef8d355ca119920800000000000000
+      internalID: 2995204661995699957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_StudioIngressoRipostiglioCameraBambino_GB_6
+      rect:
+        serializedVersion: 2
+        x: 1615
+        y: 365
+        width: 247
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13874ba5ddae53dd0800000000000000
+      internalID: -2506839381131364303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_StudioIngressoRipostiglioCameraBambino_GB_7
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 203
+        width: 78
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 423e3e70363115370800000000000000
+      internalID: 8309444103530341156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_StudioIngressoRipostiglioCameraBambino_GB_8
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 103
+        width: 328
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6525477e07e37ef90800000000000000
+      internalID: -6924497247418428842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_StudioIngressoRipostiglioCameraBambino_GB_9
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 42
+        width: 252
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 421ffc8c4237004f0800000000000000
+      internalID: -864564526630047452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_StudioIngressoRipostiglioCameraBambino_GB_10
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 53
+        width: 79
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ec6a8bfa3de1b70800000000000000
+      internalID: 8871761067637132956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Cassettiera: 7261200199020192
+      Appendiabiti: 7261200199020228
+      PROP_StudioIngressoRipostiglioCameraBambino_GB_0: -6460361647974879556
+      PROP_StudioIngressoRipostiglioCameraBambino_GB_1: -8922520907694004449
+      PROP_StudioIngressoRipostiglioCameraBambino_GB_10: 8871761067637132956
+      PROP_StudioIngressoRipostiglioCameraBambino_GB_2: -7054425445350383954
+      PROP_StudioIngressoRipostiglioCameraBambino_GB_3: -4413667863553998387
+      PROP_StudioIngressoRipostiglioCameraBambino_GB_4: -7508590877821779328
+      PROP_StudioIngressoRipostiglioCameraBambino_GB_5: 2995204661995699957
+      PROP_StudioIngressoRipostiglioCameraBambino_GB_6: -2506839381131364303
+      PROP_StudioIngressoRipostiglioCameraBambino_GB_7: 8309444103530341156
+      PROP_StudioIngressoRipostiglioCameraBambino_GB_8: -6924497247418428842
+      PROP_StudioIngressoRipostiglioCameraBambino_GB_9: -864564526630047452
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant:

@@ -15,6 +15,7 @@ public static class HouseGame
     public static bool presentDelivered;
     public static int score;
     public static bool exitedThroughChimney;
+    public static bool caughtByLight;
 
     // Call it when a level starts: it forgets the game before.
     public static void StartGame(int numberOfElves)
@@ -24,6 +25,7 @@ public static class HouseGame
         presentDelivered = false;
         score = 0;
         exitedThroughChimney = false;
+        caughtByLight = false;
     }
 
     public static void AddPoints(int points)

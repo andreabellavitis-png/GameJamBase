@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 // Each time the light of a random room flickers for one second, then stays on for one second.
 // After 30 seconds a second light follows each light, two seconds later, in another room.
 // Santa loses if he is in that room when the light is on and he is not a Christmas tree.
-// With Space Santa becomes a Christmas tree: he cannot move until the light goes off.
+// With Space Santa becomes a Christmas tree: he cannot move for 2 seconds, then he is Santa again.
 //
 // A room is a group of cells with no wall and no door (the sign : in the level file) between them.
 // SantaMovement creates this component when the level starts.
@@ -31,8 +31,8 @@ public class RoomLights : MonoBehaviour
     public float secondLightAfter = 30f;
     public float secondLightDelay = 2f;
 
-    // The shortest time Santa stays a tree after pressing Space.
-    public float treeSeconds = 1f;
+    // How long Santa stays a tree after pressing Space: never more than this.
+    public float treeSeconds = 2f;
 
     // The number of the room of each cell. -1 = outside the house.
     int[,] roomOfCell;
@@ -156,15 +156,16 @@ public class RoomLights : MonoBehaviour
             return;
         }
 
-        if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
+        // Space does nothing while Santa is already a tree: the time does not start again.
+        if (!santa.isTree && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             santa.SetTree(true);
             treeTime = treeSeconds;
         }
 
-        // Santa goes back to normal when the time is over and all the lights are off.
+        // Santa goes back to normal when the time is over, even if a light is still on.
         treeTime -= Time.deltaTime;
-        if (santa.isTree && treeTime <= 0f && activeRooms.Count == 0)
+        if (santa.isTree && treeTime <= 0f)
         {
             santa.SetTree(false);
         }

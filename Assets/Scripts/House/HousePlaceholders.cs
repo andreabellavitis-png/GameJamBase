@@ -110,7 +110,62 @@ public class HousePlaceholders : MonoBehaviour
         DrawSprite(prop);
     }
 
+    // True if all the cells of the prop are a carpet: it stays flat on the floor.
+    bool IsCarpet(Prop prop)
+    {
+        for (int x = prop.x; x < prop.x + prop.width; x++)
+        for (int y = prop.y; y < prop.y + prop.height; y++)
+        {
+            if (!grid.IsInside(x, y) || grid.GetCell(x, y) != 'T') return false;
+        }
+        return true;
+    }
+
     void DrawSprite(Prop prop)
+    {
+        if (IsCarpet(prop))
+        {
+            DrawFlatSprite(prop);
+        }
+        else
+        {
+            DrawStandingSprite(prop);
+        }
+    }
+
+    // The picture stands on the floor and looks at the camera, like Santa.
+    // It is not lifted above the walls: a wall or a 3D model in front of it covers it.
+    void DrawStandingSprite(Prop prop)
+    {
+        Vector3 first = grid.CellToWorld(prop.x, prop.y);
+        Vector3 last = grid.CellToWorld(prop.x + prop.width - 1, prop.y + prop.height - 1);
+
+        // The feet: the middle of the south edge of the cells, the one near the camera.
+        Transform item = new GameObject(prop.nome).transform;
+        item.SetParent(transform);
+        item.position = new Vector3((first.x + last.x) / 2f, 0.02f, first.z - grid.cellSize / 2f);
+        item.gameObject.AddComponent<SpriteBillboard>();
+
+        // As wide as its cells. The height follows the drawing, so it is not squashed.
+        Bounds bounds = prop.sprite.bounds;
+        float wide = prop.rotate90 ? bounds.size.y : bounds.size.x;
+        float tall = prop.rotate90 ? bounds.size.x : bounds.size.y;
+        float scale = prop.width * grid.cellSize / wide;
+
+        // The picture is a child, moved up so its bottom edge is on the feet.
+        Transform child = new GameObject("Picture").transform;
+        child.SetParent(item, false);
+        child.localRotation = Quaternion.Euler(0f, 0f, prop.rotate90 ? 90f : 0f);
+        child.localScale = new Vector3(scale, scale, 1f);
+        child.localPosition = Vector3.up * (tall * scale / 2f) - child.localRotation * (bounds.center * scale);
+
+        SpriteRenderer picture = child.gameObject.AddComponent<SpriteRenderer>();
+        picture.sprite = prop.sprite;
+        picture.sortingOrder = -1; // behind Santa and the elves
+    }
+
+    // The picture lies on the floor and covers exactly its cells.
+    void DrawFlatSprite(Prop prop)
     {
         Transform item = new GameObject(prop.nome).transform;
         item.SetParent(transform);

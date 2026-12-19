@@ -13,7 +13,6 @@ public class Personaggio
 }
 
 // Mostra/nasconde personaggi a sinistra, centro, destra con dissolvenza.
-// Collegare DialogueRunner.onRiga -> OnRiga: chi parla compare nella sua posizione.
 public class CharacterDisplay : MonoBehaviour
 {
     public Personaggio[] personaggi;
@@ -37,8 +36,6 @@ public class CharacterDisplay : MonoBehaviour
             slot[i].color = new Color(1, 1, 1, 0);
         }
     }
-
-    public void OnRiga(DialogueLine riga) => MostraPerNome(riga.personaggio);
 
     // Cerca il personaggio per nome; se non c'è non fa nulla.
     public void MostraPerNome(string nome)

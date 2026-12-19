@@ -1,3 +1,4 @@
+#if JAM_DIALOGUE
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -137,3 +138,4 @@ public static class DialogueCsvImporter
         return righe;
     }
 }
+#endif

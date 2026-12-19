@@ -2,8 +2,6 @@ using System.Collections;
 using UnityEngine;
 
 // Sfondo a tutto schermo con cambio in dissolvenza.
-// Collegare DialogueRunner.onRiga -> OnRiga: la colonna "scena" del CSV sceglie lo sfondo per nome
-// (es. scena "bosco" -> sprite "bosco" oppure "bg_bosco" nella lista sfondi).
 public class BackgroundController : MonoBehaviour
 {
     public Sprite[] sfondi;
@@ -27,8 +25,6 @@ public class BackgroundController : MonoBehaviour
         sr.sortingOrder = sortingOrder;
         return sr;
     }
-
-    public void OnRiga(DialogueLine riga) => MostraPerNome(riga.scena);
 
     // Cerca lo sfondo per nome; se non c'è non fa nulla.
     public void MostraPerNome(string nome)

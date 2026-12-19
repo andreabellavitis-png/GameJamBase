@@ -1213,10 +1213,10 @@ RectTransform:
   - {fileID: 1693613575}
   m_Father: {fileID: 1860764535}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -530.34814, y: 392.5447}
-  m_SizeDelta: {x: 177.4465, y: 119.1964}
+  m_AnchorMin: {x: 0.177568, y: 0.808284}
+  m_AnchorMax: {x: 0.269987, y: 0.918651}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1131939502
 MonoBehaviour:
@@ -1616,8 +1616,9 @@ GameObject:
   - component: {fileID: 1693613575}
   - component: {fileID: 1693613577}
   - component: {fileID: 1693613576}
+  - component: {fileID: 1693613578}
   m_Layer: 5
-  m_Name: Image
+  m_Name: ElfBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1680,6 +1681,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1693613574}
   m_CullTransparentMesh: 1
+--- !u!114 &1693613578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1693613574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11dd11cbd3b84b69b1a8e51f4d507775, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ElfBar
 --- !u!1 &1776947888
 GameObject:
   m_ObjectHideFlags: 0
@@ -1728,7 +1741,6 @@ MonoBehaviour:
   grid: {fileID: 1877258799}
   elfSpawner: {fileID: 0}
   cellsPerSecond: 6
-  elfBar: {fileID: 1693613576}
   timer: {fileID: 12698832}
   front: {fileID: 8302976603263292738, guid: 3a7e161af3c76f9418e45ff4f8bf20fc, type: 3}
   back: {fileID: -8265863623045250838, guid: 3a7e161af3c76f9418e45ff4f8bf20fc, type: 3}

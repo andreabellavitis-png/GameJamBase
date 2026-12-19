@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 public class SantaMovement : MonoBehaviour
 {
     public HouseGrid grid;
+    [SerializeField] private Timer.Timer timer;
     public float cellsPerSecond = 6f;
 
     // The cell Santa is on (or is walking to).
@@ -32,6 +33,8 @@ public class SantaMovement : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;
+
         if (isMoving)
         {
             WalkToTarget();
@@ -71,6 +74,9 @@ public class SantaMovement : MonoBehaviour
         {
             HouseGame.presentDelivered = true;
         }
+
+        if (HouseGame.HasWin() && timer != null)
+            timer.EndTimer();
     }
 
     // Removes the placeholder cube of the cell Santa is on, if there is one.

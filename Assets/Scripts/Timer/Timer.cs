@@ -11,7 +11,6 @@ namespace Timer
         [SerializeField] private AudioClip canzone;
         [SerializeField] private UnityEvent onFine = new UnityEvent();
         
-        private bool win = false;
         private float remainingTime;
         private bool inCorso;
         private AudioSource musica;
@@ -23,31 +22,16 @@ namespace Timer
 
         private void Update()
         {
-            if (inCorso)
-            {
-                remainingTime -= Time.deltaTime;
+            if (!inCorso) return;
 
-                // win = HasWin(); implementa andrea
-                
-                if (remainingTime <= 0)
-                {
-                    EndTimer();
-                    return;
-                }
+            remainingTime -= Time.deltaTime;
+            if (remainingTime <= 0f)
+            {
+                EndTimer();
+                return;
+            }
 
-                testo.text = Mathf.CeilToInt(remainingTime).ToString();
-            }
-    
-            // lose
-            if (remainingTime <= 0f && !win)
-            {
-                // mostro ui sconfitta, con riprova o torna al menu principale, e con il punteggio
-            }
-            // win 
-            else if (win)
-            {
-                // partita vinta mostro punteggio, riprova o torna al menu principale
-            }
+            testo.text = Mathf.CeilToInt(remainingTime).ToString();
         }
 
         public void StartTimer()
@@ -79,7 +63,7 @@ namespace Timer
         public void PlayTimer()
         {
             inCorso = remainingTime > 0f;
-            if (inCorso && musica ) musica.UnPause();
+            if (inCorso && musica) musica.UnPause();
         }
 
         public void EndTimer()

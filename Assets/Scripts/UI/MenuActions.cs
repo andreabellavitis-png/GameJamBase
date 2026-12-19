@@ -9,7 +9,7 @@ public class MenuActions : MonoBehaviour
     public void NuovaPartita()
     {
         GameState.Reset();
-        SceneFlow.LoadScene("Game");
+        SceneFlow.LoadScene("House");
     }
 
     public void Esci()

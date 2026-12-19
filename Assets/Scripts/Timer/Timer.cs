@@ -24,12 +24,6 @@ namespace Timer
         {
             if (!inCorso) return;
 
-            if (HouseGame.HasWin())
-            {
-                EndTimer();
-                return;
-            }
-
             remainingTime -= Time.deltaTime;
             if (remainingTime <= 0f)
             {

@@ -21,6 +21,8 @@ public class SantaMovement : MonoBehaviour
         cellX = start.x;
         cellY = start.y;
         transform.position = grid.CellToWorld(cellX, cellY);
+
+        HouseGame.StartGame(grid.CountCells('E'));
     }
 
     void Update()
@@ -44,6 +46,35 @@ public class SantaMovement : MonoBehaviour
         if (transform.position == targetPosition)
         {
             isMoving = false;
+            CheckCell();
+        }
+    }
+
+    // Called when Santa arrives on a cell: looks at what is there.
+    void CheckCell()
+    {
+        char cell = grid.GetCell(cellX, cellY);
+
+        if (cell == 'E')
+        {
+            // Found an elf: count it and turn the cell into normal floor.
+            HouseGame.elvesFound++;
+            grid.SetCell(cellX, cellY, '.');
+            RemoveMarker();
+        }
+        else if (cell == 'P')
+        {
+            HouseGame.presentDelivered = true;
+        }
+    }
+
+    // Removes the placeholder cube of the cell Santa is on, if there is one.
+    void RemoveMarker()
+    {
+        GameObject marker = GameObject.Find("Marker " + cellX + "," + cellY);
+        if (marker != null)
+        {
+            Destroy(marker);
         }
     }
 

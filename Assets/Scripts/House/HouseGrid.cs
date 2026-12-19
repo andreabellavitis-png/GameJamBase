@@ -33,7 +33,7 @@ public class HouseGrid : MonoBehaviour
         // Windows files end the lines with "\r\n": remove the "\r" so only "\n" is left.
         string text = levelFile.text.Replace("\r", "");
         string[] lines = text.Trim().Split('\n');
-
+        // The first line of the filter
         height = lines.Length;
         width = lines[0].Length;
         cells = new char[width, height];
@@ -72,6 +72,32 @@ public class HouseGrid : MonoBehaviour
             return '#';
         }
         return cells[x, y];
+    }
+
+    // Changes the letter of a cell, for example to remove an elf that was found.
+    public void SetCell(int x, int y, char letter)
+    {
+        if (IsInside(x, y))
+        {
+            cells[x, y] = letter;
+        }
+    }
+
+    // How many cells have the given letter.
+    public int CountCells(char letter)
+    {
+        int count = 0;
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                if (cells[x, y] == letter)
+                {
+                    count++;
+                }
+            }
+        }
+        return count;
     }
 
     // True if Santa can stand on the cell.

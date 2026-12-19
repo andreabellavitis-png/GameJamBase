@@ -1,0 +1,570 @@
+fileFormatVersion: 2
+guid: 2ae00eac3d52b54469b700f5436feef5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1741033288489589660
+    second: Prop_Salotto_Bagno_Tasti02_0
+  - first:
+      213: 7261200199012000
+    second: Divano
+  - first:
+      213: 7261200199012031
+    second: DivanoAngolo
+  - first:
+      213: 7261200199012068
+    second: Tavolino
+  - first:
+      213: 7261200199012101
+    second: Libreria
+  - first:
+      213: 7261200199012134
+    second: Doccia
+  - first:
+      213: 7261200199012165
+    second: Lavabo
+  - first:
+      213: 7261200199012196
+    second: TV
+  - first:
+      213: 7261200199013500
+    second: Caminetto
+  - first:
+      213: 7261200199013501
+    second: AlberoNatale
+  - first:
+      213: 7261200199013502
+    second: Tappeto
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Caminetto
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 878
+        width: 152
+        height: 202
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -39, y: 101}
+        - {x: 69, y: 101}
+        - {x: 73, y: -25}
+        - {x: 69, y: -31}
+        - {x: 67, y: -45}
+        - {x: 71, y: -79}
+        - {x: 65, y: -99}
+        - {x: 15, y: -99}
+        - {x: 12, y: -90}
+        - {x: 10, y: -78}
+        - {x: 3, y: -61}
+        - {x: -7, y: -46}
+        - {x: -20, y: -32}
+        - {x: -35, y: -22}
+        - {x: -47, y: -17}
+        - {x: -74, y: -13}
+        - {x: -73, y: 33}
+        - {x: -48, y: 33}
+        - {x: -48, y: 58}
+        - {x: -61, y: 62}
+        - {x: -62, y: 71}
+        - {x: -58, y: 80}
+        - {x: -43, y: 86}
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c74518ae50cc91000800000000000000
+      internalID: 7261200199013500
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AlberoNatale
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 941
+        width: 104
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -16, y: 70}
+        - {x: 15, y: 70}
+        - {x: 20, y: 61}
+        - {x: 33, y: 55}
+        - {x: 30, y: 46}
+        - {x: 22, y: 38}
+        - {x: 29, y: 28}
+        - {x: 44, y: 21}
+        - {x: 42, y: 13}
+        - {x: 31, y: 2}
+        - {x: 49, y: -3}
+        - {x: 50, y: -9}
+        - {x: 42, y: -22}
+        - {x: 50, y: -26}
+        - {x: 50, y: -57}
+        - {x: 26, y: -67}
+        - {x: -2, y: -58}
+        - {x: -19, y: -52}
+        - {x: -19, y: -34}
+        - {x: -38, y: -26}
+        - {x: -49, y: -14}
+        - {x: -50, y: -6}
+        - {x: -30, y: 1}
+        - {x: -44, y: 14}
+        - {x: -44, y: 21}
+        - {x: -32, y: 26}
+        - {x: -22, y: 38}
+        - {x: -33, y: 52}
+        - {x: -29, y: 57}
+        - {x: -20, y: 60}
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d74518ae50cc91000800000000000000
+      internalID: 7261200199013501
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tappeto
+      rect:
+        serializedVersion: 2
+        x: 1356
+        y: 864
+        width: 124
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: 60, y: 0}
+        - {x: 59, y: -6}
+        - {x: 56, y: -12}
+        - {x: 52, y: -18}
+        - {x: 46, y: -23}
+        - {x: 39, y: -28}
+        - {x: 30, y: -31}
+        - {x: 21, y: -34}
+        - {x: 10, y: -35}
+        - {x: 0, y: -36}
+        - {x: -10, y: -35}
+        - {x: -21, y: -34}
+        - {x: -30, y: -31}
+        - {x: -39, y: -28}
+        - {x: -46, y: -23}
+        - {x: -52, y: -18}
+        - {x: -56, y: -12}
+        - {x: -59, y: -6}
+        - {x: -60, y: 0}
+        - {x: -59, y: 6}
+        - {x: -56, y: 12}
+        - {x: -52, y: 18}
+        - {x: -46, y: 23}
+        - {x: -39, y: 28}
+        - {x: -30, y: 31}
+        - {x: -21, y: 34}
+        - {x: -10, y: 35}
+        - {x: 0, y: 36}
+        - {x: 10, y: 35}
+        - {x: 21, y: 34}
+        - {x: 30, y: 31}
+        - {x: 39, y: 28}
+        - {x: 46, y: 23}
+        - {x: 52, y: 18}
+        - {x: 56, y: 12}
+        - {x: 59, y: 6}
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e74518ae50cc91000800000000000000
+      internalID: 7261200199013502
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Divano
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 669
+        width: 365
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -177.5, y: 47.5}
+        - {x: 163.5, y: 47.5}
+        - {x: 167.5, y: 9.5}
+        - {x: 174.5, y: 8.5}
+        - {x: 181.5, y: -13.5}
+        - {x: 173.5, y: -40.5}
+        - {x: 167.5, y: -47.5}
+        - {x: -165.5, y: -47.5}
+        - {x: -181.5, y: -27.5}
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ae418ae50cc91000800000000000000
+      internalID: 7261200199012000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DivanoAngolo
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 766
+        width: 106
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -45, y: 62.5}
+        - {x: -37, y: 66.5}
+        - {x: -20, y: 63.5}
+        - {x: -7, y: 49.5}
+        - {x: -1, y: 35.5}
+        - {x: -1, y: 17.5}
+        - {x: 47, y: 17.5}
+        - {x: 51, y: 9.5}
+        - {x: 52, y: -67.5}
+        - {x: -49, y: -67.5}
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbe418ae50cc91000800000000000000
+      internalID: 7261200199012031
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tavolino
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 813
+        width: 128
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -63, y: 52}
+        - {x: 57, y: 52}
+        - {x: 63, y: -42}
+        - {x: 50, y: -44}
+        - {x: 49, y: -52}
+        - {x: 42, y: -52}
+        - {x: 41, y: -44}
+        - {x: -48, y: -44}
+        - {x: -49, y: -52}
+        - {x: -54, y: -52}
+        - {x: -56, y: -44}
+        - {x: -63, y: -42}
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ee418ae50cc91000800000000000000
+      internalID: 7261200199012068
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Libreria
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 573
+        width: 277
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -134.5, y: 33}
+        - {x: 130.5, y: 33}
+        - {x: 136.5, y: -33}
+        - {x: -136.5, y: -33}
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50f418ae50cc91000800000000000000
+      internalID: 7261200199012101
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Doccia
+      rect:
+        serializedVersion: 2
+        x: 1554
+        y: 895
+        width: 189
+        height: 185
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -68.5, y: 92.5}
+        - {x: 79.5, y: 92.5}
+        - {x: 93.5, y: 57.5}
+        - {x: 48.5, y: -89.5}
+        - {x: -78.5, y: -90.5}
+        - {x: -93.5, y: -1.5}
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62f418ae50cc91000800000000000000
+      internalID: 7261200199012134
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lavabo
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 944
+        width: 100
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -47, y: 39}
+        - {x: -25, y: 41}
+        - {x: -17, y: 47}
+        - {x: -6, y: 46}
+        - {x: -2, y: 51}
+        - {x: 6, y: 49}
+        - {x: 14, y: 41}
+        - {x: 43, y: 40}
+        - {x: 49, y: -1}
+        - {x: 38, y: -17}
+        - {x: 16, y: -25}
+        - {x: 9, y: -46}
+        - {x: -1, y: -51}
+        - {x: -22, y: -39}
+        - {x: -24, y: -22}
+        - {x: -47, y: -5}
+        - {x: -49, y: 23}
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54f418ae50cc91000800000000000000
+      internalID: 7261200199012165
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TV
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 952
+        width: 206
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline:
+      - - {x: -99, y: 10}
+        - {x: -85, y: 13}
+        - {x: -85, y: 27}
+        - {x: -77, y: 29}
+        - {x: -76, y: 45}
+        - {x: -71, y: 47}
+        - {x: -68, y: 29}
+        - {x: -60, y: 27}
+        - {x: -59, y: 12}
+        - {x: -48, y: 12}
+        - {x: -48, y: 64}
+        - {x: 79, y: 64}
+        - {x: 79, y: 12}
+        - {x: 98, y: 12}
+        - {x: 102, y: -27}
+        - {x: 98, y: -29}
+        - {x: 96, y: -62}
+        - {x: -94, y: -62}
+        - {x: -96, y: -29}
+        - {x: -102, y: -26}
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46f418ae50cc91000800000000000000
+      internalID: 7261200199012196
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Prop_Salotto_Bagno_Tasti02_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1920
+        height: 1080
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9b5d8e2d84692810800000000000000
+      internalID: 1741033288489589660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Caminetto: 7261200199013500
+      AlberoNatale: 7261200199013501
+      Tappeto: 7261200199013502
+      Divano: 7261200199012000
+      DivanoAngolo: 7261200199012031
+      Tavolino: 7261200199012068
+      Libreria: 7261200199012101
+      Doccia: 7261200199012134
+      Lavabo: 7261200199012165
+      TV: 7261200199012196
+      Prop_Salotto_Bagno_Tasti02_0: 1741033288489589660
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant:

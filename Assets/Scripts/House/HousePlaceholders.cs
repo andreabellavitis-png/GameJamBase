@@ -1,8 +1,5 @@
 using UnityEngine;
 
-// Builds a temporary house made of coloured cubes: a floor tile and a marker for each cell,
-// and a thin wall on each edge that has one.
-// It is only here until the real 3D models arrive: then remove this component.
 public class HousePlaceholders : MonoBehaviour
 {
     public HouseGrid grid;
@@ -15,6 +12,21 @@ public class HousePlaceholders : MonoBehaviour
     public Material wallMaterial;
     public Material floorMaterial;
     [SerializeField] private Sprite milkAndCookiesSprite;
+    [SerializeField] private Sprite chimneySprite;
+    private RectInt chimneyArea;
+
+    [System.Serializable]
+    private class Prop
+    {
+        public string nome;
+        public Sprite sprite;
+        public int x, y;
+        [Min(1)] public int width = 1, height = 1;
+        public bool rotate90;
+    }
+
+    [SerializeField] private Prop[] props = new Prop[0];
+    private bool[,] furnished;
 
     // How many cells one copy of the floor texture covers: along the planks (X) and across them (Z).
     // The texture has 8 planks. A bigger number makes the planks longer (X) or wider (Z).
@@ -30,6 +42,11 @@ public class HousePlaceholders : MonoBehaviour
 
     void Start()
     {
+        furnished = new bool[grid.width, grid.height];
+        CreateChimney();
+        foreach (Prop prop in props)
+            CreateProp(prop);
+
         if (wallMaterial != null)
         {
             // A wall is one cell wide but less than one cell tall: show only a part of the texture
@@ -46,6 +63,66 @@ public class HousePlaceholders : MonoBehaviour
                 BuildWalls(x, y);
             }
         }
+    }
+
+    // L'apertura del camino coincide con lo spawn di Santa.
+    void CreateChimney()
+    {
+        Vector2Int spawn = grid.FindCell('C');
+        if (chimneySprite == null || spawn.x < 0) return;
+
+        chimneyArea = new RectInt(spawn.x - 1, spawn.y - 1, 3, 4);
+        foreach (Vector2Int p in chimneyArea.allPositionsWithin)
+        {
+            if (!grid.IsInside(p.x, p.y)) continue;
+            char cell = grid.GetCell(p.x, p.y);
+            if (cell == 'M' || cell == 'C') furnished[p.x, p.y] = true;
+        }
+
+        DrawSprite(new Prop
+        {
+            nome = "Caminetto", sprite = chimneySprite,
+            x = chimneyArea.x, y = chimneyArea.y,
+            width = chimneyArea.width, height = chimneyArea.height
+        });
+    }
+
+    // Un solo sprite per il rettangolo di caselle occupate.
+    void CreateProp(Prop prop)
+    {
+        if (prop.sprite == null || prop.width < 1 || prop.height < 1) return;
+
+        for (int x = prop.x; x < prop.x + prop.width; x++)
+        for (int y = prop.y; y < prop.y + prop.height; y++)
+        {
+            if (x < 0 || y < 0 || x >= grid.width || y >= grid.height) return;
+            char cell = grid.GetCell(x, y);
+            if (furnished[x, y] || !"MHTP".Contains(cell)) return;
+        }
+
+        for (int x = prop.x; x < prop.x + prop.width; x++)
+        for (int y = prop.y; y < prop.y + prop.height; y++)
+            furnished[x, y] = true;
+
+        DrawSprite(prop);
+    }
+
+    void DrawSprite(Prop prop)
+    {
+        Transform item = new GameObject(prop.nome).transform;
+        item.SetParent(transform);
+        Vector3 first = grid.CellToWorld(prop.x, prop.y);
+        Vector3 last = grid.CellToWorld(prop.x + prop.width - 1, prop.y + prop.height - 1);
+        item.position = (first + last) / 2f + Vector3.up * 0.04f;
+        item.rotation = Quaternion.Euler(90f, 0f, prop.rotate90 ? 90f : 0f);
+
+        Vector2 size = prop.sprite.rect.size / prop.sprite.pixelsPerUnit;
+        float w = prop.rotate90 ? prop.height : prop.width;
+        float h = prop.rotate90 ? prop.width : prop.height;
+        item.localScale = new Vector3(w / size.x, h / size.y, 1f) * grid.cellSize;
+        SpriteRenderer picture = item.gameObject.AddComponent<SpriteRenderer>();
+        picture.sprite = prop.sprite;
+        picture.sortingOrder = -1;
     }
 
     void BuildCell(int x, int y)
@@ -66,6 +143,8 @@ public class HousePlaceholders : MonoBehaviour
             // No floor material: a coloured tile, with a small gap so the grid lines are visible.
             CreateCube("Floor", x, y, 0.95f, 0.1f, -0.05f, new Color(0.75f, 0.65f, 0.5f));
         }
+
+        if (furnished[x, y]) return;
 
         if (cell == 'M')
         {
@@ -133,6 +212,9 @@ public class HousePlaceholders : MonoBehaviour
         {
             return;
         }
+
+        if (chimneyArea.Contains(new Vector2Int(x, y)) &&
+            chimneyArea.Contains(new Vector2Int(x + stepX, y + stepY))) return;
 
         GameObject wall = CreateCube("Wall", x, y, 1f, wallHeight, wallHeight / 2f, new Color(0.55f, 0.55f, 0.6f));
 

@@ -7,7 +7,7 @@ public class HouseCamera : MonoBehaviour
     public HouseGrid grid;
 
     // How much the camera looks down: 90 = straight down, 45 = diagonal.
-    public float angle = 55f;
+    public float angle = 35f;
 
     // Empty space around the house: 1 = no space, 1.2 = a bit of space.
     public float margin = 1.2f;

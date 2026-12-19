@@ -10,11 +10,15 @@ using UnityEngine;
 //
 // The letters are the cells:
 //   .  floor
-//   M  furniture               (blocked)
+//   M  furniture: Santa can interact with it          (blocked)
+//   H  furniture where an elf can hide (hiding place)  (blocked)
+//   X  outside the house, nothing there                (blocked)
+//   T  object Santa can walk on, like a carpet
 //   C  chimney, where Santa starts
 //   E  elf
 //   P  place where the present is delivered
-//   L  milk and cookies
+//   L  milk and cookies (bonus time)
+//   S  cigarettes       (bonus time)
 //
 // The signs between two letters are the edges of the cells:
 //   | or -   a wall: Santa cannot pass
@@ -124,7 +128,19 @@ public class HouseGrid : MonoBehaviour
     // True if Santa can stand on the cell.
     public bool IsWalkable(int x, int y)
     {
-        return IsInside(x, y) && GetCell(x, y) != 'M';
+        if (!IsInside(x, y))
+        {
+            return false;
+        }
+
+        char cell = GetCell(x, y);
+        return cell != 'M' && cell != 'H' && cell != 'X';
+    }
+
+    // True if the cell is a piece of furniture where an elf can hide.
+    public bool IsHidingPlace(int x, int y)
+    {
+        return IsInside(x, y) && GetCell(x, y) == 'H';
     }
 
     // True if there is a wall on one edge of the cell.

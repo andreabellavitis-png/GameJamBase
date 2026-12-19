@@ -95,7 +95,7 @@ L'alto del file è il **nord** (lontano dalla camera), il basso è il **sud** (v
 
 ## 2. La telecamera
 
-- È **fissa**: guarda da **sud verso nord**, dall'alto, inclinata di circa **35°**. Non si muove
+- È **fissa**: guarda da **sud verso nord**, dall'alto, inclinata di circa **55°**. Non si muove
   e non ruota mai.
 - Inquadra **sempre tutta la casa**, a qualsiasi dimensione: più la casa è grande, più i
   personaggi diventano piccoli a schermo. Meglio restare entro circa **16×13 celle**.

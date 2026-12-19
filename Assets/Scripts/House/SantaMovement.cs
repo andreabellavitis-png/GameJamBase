@@ -10,7 +10,6 @@ public class SantaMovement : MonoBehaviour
     public ElfSpawner elfSpawner;
     public float cellsPerSecond = 6f;
 
-    [SerializeField] private UnityEngine.UI.Image elfBar;
     [SerializeField] private Timer.Timer timer;
 
     [Header("Santa Sprites")]
@@ -59,7 +58,6 @@ public class SantaMovement : MonoBehaviour
         // Hide the elves, then start the game with the number of elves really created.
         elfSpawner.SpawnElves();
         HouseGame.StartGame(elfSpawner.elves.Count);
-        UpdateElfBar();
         Debug.Log("Elves hidden in the house: " + HouseGame.elvesTotal);
     }
 
@@ -113,7 +111,6 @@ public class SantaMovement : MonoBehaviour
             if (elf != null)
             {
                 elf.JumpOut();
-                UpdateElfBar();
                 Debug.Log("There is an elf here! Elves found: " + HouseGame.elvesFound + " of " + HouseGame.elvesTotal);
 
                 if (HouseGame.elvesFound == HouseGame.elvesTotal)
@@ -138,11 +135,6 @@ public class SantaMovement : MonoBehaviour
             grid.SetCell(frontX, frontY, '.');
             RemoveMarker(frontX, frontY);
         }
-    }
-
-    void UpdateElfBar()
-    {
-        if (elfBar != null) elfBar.fillAmount = HouseGame.elvesFound * 0.25f;
     }
 
     // Removes the placeholder cube of a cell, if there is one.

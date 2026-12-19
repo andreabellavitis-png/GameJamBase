@@ -15,42 +15,79 @@ suo posto senza ritocchi.
   Quella del primo livello è `Assets/Data/Levels/house1.txt`:
 
 ```
-+-+-+-+-+-+-+-+-+-+-+
-|C . . . .|. . . L .|
-+ + + + + + + + + + +
-|. . . . .|. . . . .|
-+ + + + + + + + + + +
-|. . M M . . . M . .|
-+ + + + + + + + + + +
-|. . . . .|. . . . .|
-+-+-+ +-+-+-+-+ +-+-+
-|. E . . .|. . . M .|
-+ + + + + + + + + + +
-|. . . . . . . . . .|
-+ + + + + + + + + + +
-|. . M . .|. . P . .|
-+ + + + + + + + + + +
-|. . . . .|. . . E .|
-+-+-+-+-+-+-+-+-+-+-+
++ + + + +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+ X X X X|M M . .|. . M M M M .|M M M|. M M . . H H H|
++ + + + + + + + + + + + + + + + + + + + + + + + + + +
+ X X X X|M M H .|. . . . . . .|M M M|. . . . . H H H|
++ + + + + + + + + + + + + + + +-+ + + + + + + + + + +
+ X X X X|. . . .|. . . . . . P . C|M|. T T . . H H H|
++ + + + + + + + + + + + + + + + + + + + + + + + + + +
+ X X X X|. . . .|. . . . . . . . .|M|. T T . . . . .|
++ + + + + + + + + + + + + + + + + +-+ + + + + + + + +
+ X X X X|T . . .:. . . . M M . . . .|. . . . . . . .|
++ + + + + + + + + + + + + + + + + + + + + + + + + + +
+ X X X X|T . . .:. M M . M M . . . .|. . . M . M . .|
++ + + + + + + + + + + + + + + + + + +:+:+-+-+-+-+-+-+
+ X X X X|. . . .|. M M . . . . . . .|. .|H . M M M .|
++ + + + + + + + + + + + + + + + + + + + + + + + + + +
+ X X X X|. . . .|. M M M M M M M . .|. .|. . . . . .|
++ + + + +-+:+:+-+ + + + + + + + + + + + + + + + + + +
+ X X X X|. . . .|. M M M M M M M . .:. .:. . . . . S|
++ + + + + + + + + + + + + + + + + + + + + + + + + + +
+ X X X X|. . . .|. . . . . . . . . .:. .:. . M M M M|
++ + + + + + + + + + + + + + + + + + + + + + + + + + +
+ X X X X|H H M M|. . . . . H H H H H|. .|. . M M M M|
++ + + + + + + + + + + + + + + + + + + + + + + + + + +
+ X X X X|H H M M|H . . . . H H H H H|. .|. . M M M M|
++-+-+-+-+-+-+-+-+-+-+:+:+-+-+-+-+-+-+ + + + + + + + +
+|. . . . . . . .|. . . . . .|. . . . . .|. . . . . M|
++ + + + + + + + + + + + + + + + + + + + + + + + + + +
+|. M M M M H . .|. . . M M .|. . . . . .|. . . . . .|
++ + + + + + + + + + + + + + + + + + + + +-+-+-+-+-+-+
+|. M M M M H . .:. . . M M .:. . . . . .:. . . M M .|
++ + + + + + + + + + + + + + + + + + + + + + + + + + +
+|. M M M M H . .:. . . M M .:. . . . . .:. . . . . .|
++ + + + + + + + + + + + + + +-+-+:+:+-+-+ + + + + + +
+|. . . . . . . .|. . . . . .|M . . . . M|. . . . . .|
++ + + + + + + + + + + + + + + + + + + + + + + + + + +
+|. . . . . . . .|M M . . . .|M . . . . M|. . . . . M|
++-+-+-+:+:+-+-+-+ + + + + + + + + + + + + + + + + + +
+|M M M . . . H H|H H . . . .|. . . . . .|. . . M M M|
++ + + + + + + + + + + + + + + + + + + + + + + + + + +
+|M . . . . . H H|H H . . . .|. . . . . .|. . . M M M|
++ + + + + + + + + + + + + + + + + + + + + + + + + + +
+|M . . . . . . .|M M . . . .|. H H H H .|H H . . . .|
++ + + + + + + + + + + + + + + + + + + + + + + + + + +
+|M M M . M . . .|M M . . L .|. H H H H .|H H . . . .|
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 
 Le **lettere** sono le celle:
 
 | Lettera | Significato | Si cammina? |
 |---|---|---|
-| `M` | mobile (tavolo, divano, letto...) | no |
 | `.` | pavimento libero | sì |
-| `C` | camino, punto di partenza | sì |
-| `E` | elfo | sì |
-| `P` | punto dove si consegna il pacco | sì |
-| `L` | latte e biscotti | sì |
+| `M` | mobile (tavolo, divano, letto...) | no |
+| `H` | mobile dove può nascondersi un elfo (armadio, baule...) | no |
+| `T` | oggetto su cui si cammina (tappeto) | sì |
+| `X` | fuori dalla casa: non c'è niente, nemmeno il pavimento | no |
+| `C` | camino: punto di partenza e di uscita | no |
+| `P` | punto dove si consegna il pacco | no |
+| `L` | latte e biscotti | no |
+| `S` | sigarette | no |
+
+Celle `H` vicine, senza muro in mezzo, sono **un unico mobile**. Lo stesso vale per i gruppi
+di `M`: sono il posto giusto per i mobili da 2×1 o 2×2.
+Gli elfi non sono nella pianta: il gioco li nasconde a caso nei mobili `H`.
+Babbo Natale non sale mai su `C`, `P`, `L`, `S`: ci si mette accanto e interagisce.
 
 I **segni tra due lettere** sono i bordi delle celle:
 
 | Segno | Significato |
 |---|---|
 | `\|` oppure `-` | muro: non si passa |
-| spazio | niente: si passa. Una porta è un bordo senza muro |
+| spazio | niente: si passa, le due celle sono nella stessa stanza |
+| `:` | porta: si passa, ma le due celle sono in stanze diverse |
 | `+` | incrocio della griglia, serve solo a tenere allineato il disegno |
 
 La pianta è una bozza: puoi proporne una diversa, basta che resti nello stesso formato.
@@ -58,7 +95,7 @@ L'alto del file è il **nord** (lontano dalla camera), il basso è il **sud** (v
 
 ## 2. La telecamera
 
-- È **fissa**: guarda da **sud verso nord**, dall'alto, inclinata di circa **55°**. Non si muove
+- È **fissa**: guarda da **sud verso nord**, dall'alto, inclinata di circa **35°**. Non si muove
   e non ruota mai.
 - Inquadra **sempre tutta la casa**, a qualsiasi dimensione: più la casa è grande, più i
   personaggi diventano piccoli a schermo. Meglio restare entro circa **16×13 celle**.

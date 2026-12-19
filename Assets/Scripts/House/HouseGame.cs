@@ -31,10 +31,17 @@ public static class HouseGame
         score += points;
     }
 
+    // True if Santa found every elf. Only then he can put the present under the tree.
+    public static bool AllElvesFound()
+    {
+        return elvesFound == elvesTotal;
+    }
+
     // True if the player won: all the elves found and the present delivered.
+    // Only then Santa can leave through the chimney.
     // It only reads the values, so it is safe to call it every frame.
     public static bool HasWin()
     {
-        return elvesFound == elvesTotal && presentDelivered;
+        return AllElvesFound() && presentDelivered;
     }
 }

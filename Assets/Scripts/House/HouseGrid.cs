@@ -161,6 +161,16 @@ public class HouseGrid : MonoBehaviour
         return edge != ' ' && edge != ':';
     }
 
+    // True if there is a door on the edge of the cell, in the direction of the step.
+    public bool HasDoor(int x, int y, int stepX, int stepY)
+    {
+        if (!IsInside(x, y))
+        {
+            return false;
+        }
+        return map[2 * x + 1 + stepX, 2 * y + 1 + stepY] == ':';
+    }
+
     // True if the next cell in the direction of the step is in the same room:
     // there is no wall and no door between the two cells.
     public bool IsSameRoom(int x, int y, int stepX, int stepY)

@@ -6,8 +6,15 @@ using UnityEngine.InputSystem;
 public class SantaMovement : MonoBehaviour
 {
     public HouseGrid grid;
-    [SerializeField] private Timer.Timer timer;
     public float cellsPerSecond = 6f;
+
+    [Header("Santa Sprites")]
+    [SerializeField] private Sprite front;
+    [SerializeField] private Sprite back;
+    [SerializeField] private Sprite left;
+    [SerializeField] private Sprite right;
+
+    private SpriteRenderer spriteRenderer;
 
     // The cell Santa is on (or is walking to).
     public int cellX;
@@ -18,6 +25,9 @@ public class SantaMovement : MonoBehaviour
 
     void Start()
     {
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (front != null) spriteRenderer.sprite = front;
+
         Vector2Int start = grid.FindCell('C');
         if (start.x < 0)
         {
@@ -74,9 +84,6 @@ public class SantaMovement : MonoBehaviour
         {
             HouseGame.presentDelivered = true;
         }
-
-        if (HouseGame.HasWin() && timer != null)
-            timer.EndTimer();
     }
 
     // Removes the placeholder cube of the cell Santa is on, if there is one.
@@ -104,6 +111,7 @@ public class SantaMovement : MonoBehaviour
         if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed)
         {
             stepY = 1;
+            
         }
         else if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed)
         {
@@ -134,6 +142,11 @@ public class SantaMovement : MonoBehaviour
         {
             return false;
         }
+
+        if (stepX < 0 && left != null) spriteRenderer.sprite = left;
+        if (stepX > 0 && right != null) spriteRenderer.sprite = right;
+        if (stepY > 0 && back != null) spriteRenderer.sprite = back;
+        if (stepY < 0 && front != null) spriteRenderer.sprite = front;
 
         cellX = newX;
         cellY = newY;

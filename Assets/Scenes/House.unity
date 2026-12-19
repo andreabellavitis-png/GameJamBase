@@ -576,7 +576,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SantaMovement
   grid: {fileID: 1877258799}
-  timer: {fileID: 12698832}
   cellsPerSecond: 6
   cellX: 0
   cellY: 0

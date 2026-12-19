@@ -1,28 +1,34 @@
 using UnityEngine;
 
-// Turns a 2D sprite towards the camera, so a flat character looks right in a 3D house.
-// The sprite stays upright (like a paper figure standing on a table): it only turns left and right.
-// Put the pivot of the sprite at the feet (Bottom Center) so it stands on the floor.
 public class SpriteBillboard : MonoBehaviour
 {
+    [SerializeField, Range(0f, 1f)] private float tilt = 1f;
+    [SerializeField, Min(0f)] private float clearance;
+    private Vector3 originalScale;
+
+    void Awake()
+    {
+        originalScale = transform.localScale;
+    }
+
     void LateUpdate()
     {
         Camera viewer = Camera.main;
-        if (viewer == null)
-        {
-            return;
-        }
+        if (viewer == null) return;
 
-        // The direction the camera looks at, without the up/down part.
-        Vector3 direction = viewer.transform.forward;
-        direction.y = 0f;
+        // 0 = verticale, 1 = allineato alla camera.
+        Quaternion upright = Quaternion.Euler(0f, viewer.transform.eulerAngles.y, 0f);
+        transform.rotation = Quaternion.Slerp(upright, viewer.transform.rotation, tilt);
 
-        // Camera looking straight down: there is no direction left, keep the old rotation.
-        if (direction.sqrMagnitude < 0.0001f)
-        {
-            return;
-        }
+        if (clearance <= 0f || transform.parent == null) return;
 
-        transform.rotation = Quaternion.LookRotation(direction);
+        // Alza lo sprite sopra i muri mantenendo i piedi sulla stessa casella a schermo.
+        Vector3 feet = transform.parent.position;
+        Vector3 toCamera = viewer.transform.position - feet;
+        if (toCamera.y <= clearance) return;
+
+        float fraction = clearance / toCamera.y;
+        transform.position = feet + toCamera * fraction;
+        transform.localScale = originalScale * (1f - fraction);
     }
 }

@@ -14,7 +14,7 @@ using UnityEngine;
 //   H  furniture where an elf can hide (hiding place)  (blocked)
 //   X  outside the house, nothing there                (blocked)
 //   T  object Santa can walk on, like a carpet
-//   C  chimney, where Santa starts
+//   C , where Santa starts
 //   P  place where the present is delivered            (blocked)
 //   L  milk and cookies (bonus time)                   (blocked until Santa takes it)
 //   S  cigarettes       (bonus time)                   (blocked until Santa takes it)
@@ -138,7 +138,7 @@ public class HouseGrid : MonoBehaviour
         char cell = GetCell(x, y);
 
         // Santa cannot walk on furniture, outside the house, or on the things he interacts with.
-        return cell != 'M' && cell != 'H' && cell != 'X' && cell != 'P' && cell != 'L' && cell != 'S';
+        return cell != 'M' && cell != 'H' && cell != 'C' && cell != 'X' && cell != 'P' && cell != 'L' && cell != 'S';
     }
 
     // True if the cell is a piece of furniture where an elf can hide.

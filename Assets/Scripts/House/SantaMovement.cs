@@ -4,15 +4,14 @@ using UnityEngine.InputSystem;
 // Moves Santa one cell at a time with WASD or the arrow keys.
 // Santa starts on the chimney cell (the letter C in the level file).
 // With E he interacts with what is in front of him: furniture with an elf, the present place, the bonus time.
-// With E on the chimney he leaves the house: if he has done everything, the win scene opens.
 public class SantaMovement : MonoBehaviour
 {
     public HouseGrid grid;
     public ElfSpawner elfSpawner;
     public float cellsPerSecond = 6f;
 
-    // The scene to open when Santa wins.
-    public string winScene = "End";
+    [SerializeField] private UnityEngine.UI.Image elfBar;
+    [SerializeField] private Timer.Timer timer;
 
     [Header("Santa Sprites")]
     [SerializeField] private Sprite front;
@@ -60,6 +59,7 @@ public class SantaMovement : MonoBehaviour
         // Hide the elves, then start the game with the number of elves really created.
         elfSpawner.SpawnElves();
         HouseGame.StartGame(elfSpawner.elves.Count);
+        UpdateElfBar();
         Debug.Log("Elves hidden in the house: " + HouseGame.elvesTotal);
     }
 
@@ -92,13 +92,6 @@ public class SantaMovement : MonoBehaviour
     // Interacts with the cell in front of Santa. Nothing happens by walking: E is always needed.
     void Interact()
     {
-        // On the chimney: Santa tries to leave the house.
-        if (grid.GetCell(cellX, cellY) == 'C')
-        {
-            TryToLeave();
-            return;
-        }
-
         // A wall in between: Santa cannot reach the cell.
         if (grid.HasWall(cellX, cellY, facingX, facingY))
         {
@@ -109,13 +102,18 @@ public class SantaMovement : MonoBehaviour
         int frontY = cellY + facingY;
         char cell = grid.GetCell(frontX, frontY);
 
-        if (cell == 'H' || cell == 'M')
+        if (cell == 'C')
+        {
+            if (timer != null) timer.EndTimer();
+        }
+        else if (cell == 'H' || cell == 'M')
         {
             // Furniture: if an elf is hidden there, it jumps out.
             Elf elf = elfSpawner.GetElfAt(frontX, frontY);
             if (elf != null)
             {
                 elf.JumpOut();
+                UpdateElfBar();
                 Debug.Log("There is an elf here! Elves found: " + HouseGame.elvesFound + " of " + HouseGame.elvesTotal);
 
                 if (HouseGame.elvesFound == HouseGame.elvesTotal)
@@ -142,25 +140,9 @@ public class SantaMovement : MonoBehaviour
         }
     }
 
-    // Santa is on the chimney and presses E: he leaves only if he has done everything.
-    void TryToLeave()
+    void UpdateElfBar()
     {
-        if (HouseGame.HasWin())
-        {
-            Debug.Log("Everything done: you win!");
-            SceneFlow.LoadScene(winScene);
-            return;
-        }
-
-        Debug.Log("You cannot leave yet.");
-        if (HouseGame.elvesFound < HouseGame.elvesTotal)
-        {
-            Debug.Log("Elves found: " + HouseGame.elvesFound + " of " + HouseGame.elvesTotal);
-        }
-        if (!HouseGame.presentDelivered)
-        {
-            Debug.Log("The present is not delivered.");
-        }
+        if (elfBar != null) elfBar.fillAmount = HouseGame.elvesFound * 0.25f;
     }
 
     // Removes the placeholder cube of a cell, if there is one.

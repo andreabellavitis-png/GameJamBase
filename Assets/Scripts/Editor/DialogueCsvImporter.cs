@@ -21,7 +21,11 @@ public static class DialogueCsvImporter
 
         // UTF-8; tolgo l'eventuale BOM e uniformo gli a-capo.
         string testo = File.ReadAllText(CsvPath, Encoding.UTF8).TrimStart('\uFEFF').Replace("\r\n", "\n").Replace('\r', '\n');
-        var tabella = ParseCsv(testo);
+        // Excel in italiano esporta con ';' al posto di ',': lo capisco dalla riga di intestazione.
+        int fineIntestazione = testo.IndexOf('\n');
+        string intestazione = fineIntestazione < 0 ? testo : testo.Substring(0, fineIntestazione);
+        char separatore = intestazione.Split(';').Length > intestazione.Split(',').Length ? ';' : ',';
+        var tabella = ParseCsv(testo, separatore);
         if (tabella.Count == 0)
         {
             Debug.LogError("[Dialoghi] CSV vuoto.");
@@ -99,7 +103,7 @@ public static class DialogueCsvImporter
     }
 
     // Parser CSV: gestisce virgolette, "" come virgoletta, virgole e a-capo dentro le virgolette.
-    static List<List<string>> ParseCsv(string s)
+    static List<List<string>> ParseCsv(string s, char separatore)
     {
         var righe = new List<List<string>>();
         var riga = new List<string>();
@@ -116,7 +120,7 @@ public static class DialogueCsvImporter
                 else traVirgolette = false;
             }
             else if (c == '"') traVirgolette = true;
-            else if (c == ',') { riga.Add(campo.ToString()); campo.Clear(); }
+            else if (c == separatore) { riga.Add(campo.ToString()); campo.Clear(); }
             else if (c == '\n')
             {
                 riga.Add(campo.ToString()); campo.Clear();

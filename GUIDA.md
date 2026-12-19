@@ -74,6 +74,8 @@ Regole: se una riga ha scelte, `prossimo_id` non conta. Una riga senza scelte e 
 Per importarli:
 
 1. Google Sheets: File > Scarica > Valori separati da virgola (.csv).
+   Da Excel (modello: `Dialoghi_narrativi.xlsx`): sul foglio `dialoghi`, Salva con nome >
+   "CSV UTF-8". Il `;` che Excel italiano usa come separatore viene riconosciuto da solo.
 2. Sostituisci `Assets/Data/dialoghi.csv` con quel file (stesso nome).
 3. Menu **Jam > Importa dialoghi CSV**.
 4. Leggi la console: ogni collegamento rotto è segnalato con l'id della riga da correggere.

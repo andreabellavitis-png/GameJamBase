@@ -26,3 +26,5 @@ public static class GameState
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     public static void Reset() => valori.Clear();
 }
+
+

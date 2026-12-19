@@ -44,9 +44,13 @@ L'alto del file è il **nord** (lontano dalla camera), il basso è il **sud** (v
 
 ## 2. La telecamera
 
-- Guarda sempre da **sud verso nord**, dall'alto, inclinata di circa **50°**. Non ruota mai.
-- Segue Babbo Natale: si vede una zona di circa 8–10 celle di larghezza, non tutta la casa.
+- È **fissa**: guarda da **sud verso nord**, dall'alto, inclinata di circa **55°**. Non si muove
+  e non ruota mai.
+- Inquadra **sempre tutta la casa**, a qualsiasi dimensione: più la casa è grande, più i
+  personaggi diventano piccoli a schermo. Meglio restare entro circa **16×13 celle**.
 - Conseguenze per te:
+  - la casa si vede tutta insieme, quindi deve leggersi bene da lontano: forme chiare,
+    colori distinti tra pavimento, muri e mobili, niente dettagli minuscoli;
   - le facce dei pezzi rivolte a **nord** e il **sotto** non si vedono mai: non serve dettagliarle;
   - i muri sul lato **sud** di una stanza coprirebbero il personaggio (vedi sezione 4).
 

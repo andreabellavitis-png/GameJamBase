@@ -4,11 +4,16 @@ using UnityEngine.InputSystem;
 // Moves Santa one cell at a time with WASD or the arrow keys.
 // Santa starts on the chimney cell (the letter C in the level file).
 // With E he interacts with what is in front of him: furniture with an elf, the present place, the bonus time.
+// With Space he becomes a Christmas tree, to hide from the lights of the rooms (see RoomLights).
 public class SantaMovement : MonoBehaviour
 {
     public HouseGrid grid;
     public ElfSpawner elfSpawner;
+    public RoomLights roomLights;
     public float cellsPerSecond = 6f;
+
+    // True while Santa is a Christmas tree: he cannot move or interact. RoomLights changes it.
+    public bool isTree;
 
     [SerializeField] private Timer.Timer timer;
 
@@ -55,6 +60,15 @@ public class SantaMovement : MonoBehaviour
             elfSpawner.grid = grid;
         }
 
+        // No room lights linked in the Inspector: create them.
+        if (roomLights == null)
+        {
+            roomLights = new GameObject("RoomLights").AddComponent<RoomLights>();
+            roomLights.grid = grid;
+            roomLights.santa = this;
+            roomLights.timer = timer;
+        }
+
         // Hide the elves, then start the game with the number of elves really created.
         elfSpawner.SpawnElves();
         HouseGame.StartGame(elfSpawner.elves.Count);
@@ -64,6 +78,7 @@ public class SantaMovement : MonoBehaviour
     void Update()
     {
         if (Time.timeScale == 0f) return;
+        if (isTree) return; // a tree does not move
 
         if (isMoving)
         {

@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 // The lights of the rooms.
 // The first light goes on after 10 seconds, the next after 9, then 8, 7... so the lights get more and more frequent.
 // Each time the light of a random room flickers for one second, then stays on for one second.
+// After 30 seconds a second light follows each light, two seconds later, in another room.
 // Santa loses if he is in that room when the light is on and he is not a Christmas tree.
 // With Space Santa becomes a Christmas tree: he cannot move until the light goes off.
 //
@@ -25,6 +26,11 @@ public class RoomLights : MonoBehaviour
     public float flickerSeconds = 1f;
     public float onSeconds = 1f;
 
+    // After this many seconds from the start of the level, every light is followed by a second one
+    // in another room, secondLightDelay seconds later. It makes the level harder.
+    public float secondLightAfter = 30f;
+    public float secondLightDelay = 2f;
+
     // The shortest time Santa stays a tree after pressing Space.
     public float treeSeconds = 1f;
 
@@ -32,8 +38,11 @@ public class RoomLights : MonoBehaviour
     int[,] roomOfCell;
     List<Light> lights = new List<Light>();
 
-    // The room with the light flickering or on. -1 = all the lights are off.
-    int activeRoom = -1;
+    // The rooms with the light flickering or on. Empty = all the lights are off.
+    List<int> activeRooms = new List<int>();
+
+    // True after Santa was seen: no more lights.
+    bool santaSeen;
 
     float treeTime;
 
@@ -44,48 +53,98 @@ public class RoomLights : MonoBehaviour
         FindRooms();
         Debug.Log("Rooms with a light: " + lights.Count);
 
+        float startTime = Time.time;
         float wait = firstWait;
         float nextLightTime = Time.time + wait;
 
-        while (lights.Count > 0)
+        while (lights.Count > 0 && !santaSeen)
         {
             // Wait for the moment of the next light.
             while (Time.time < nextLightTime)
             {
                 yield return null;
             }
+            if (santaSeen)
+            {
+                yield break;
+            }
 
             // The light goes on now: the count for the next one starts here, one second shorter.
             wait = Mathf.Max(wait - 1f, minWait);
             nextLightTime = Time.time + wait;
 
-            activeRoom = Random.Range(0, lights.Count);
-            Light roomLight = lights[activeRoom];
-            Debug.Log("The light of room " + activeRoom + " flickers!");
+            StartCoroutine(LightRoom(0f));
 
-            // Flicker: the light goes on and off very fast. It is the warning.
-            for (float time = 0f; time < flickerSeconds; time += Time.deltaTime)
+            // Later in the level a second light follows the first one, in another room.
+            if (Time.time - startTime >= secondLightAfter)
             {
-                roomLight.enabled = (int)(time * 12f) % 2 == 0;
-                yield return null;
+                StartCoroutine(LightRoom(secondLightDelay));
             }
-
-            // On: Santa must not be seen.
-            roomLight.enabled = true;
-            for (float time = 0f; time < onSeconds; time += Time.deltaTime)
-            {
-                if (roomOfCell[santa.cellX, santa.cellY] == activeRoom && !santa.isTree)
-                {
-                    Debug.Log("Santa was seen in the light: you lose!");
-                    if (timer != null) timer.EndTimer();
-                    yield break;
-                }
-                yield return null;
-            }
-
-            roomLight.enabled = false;
-            activeRoom = -1;
         }
+    }
+
+    // Waits for the delay, then the light of a random room flickers and stays on.
+    IEnumerator LightRoom(float delay)
+    {
+        for (float time = 0f; time < delay; time += Time.deltaTime)
+        {
+            yield return null;
+        }
+        if (santaSeen)
+        {
+            yield break;
+        }
+
+        int room = PickRoom();
+        if (room == -1)
+        {
+            yield break; // all the rooms already have the light on
+        }
+        activeRooms.Add(room);
+        Light roomLight = lights[room];
+        Debug.Log("The light of room " + room + " flickers!");
+
+        // Flicker: the light goes on and off very fast. It is the warning.
+        for (float time = 0f; time < flickerSeconds; time += Time.deltaTime)
+        {
+            roomLight.enabled = (int)(time * 12f) % 2 == 0;
+            yield return null;
+        }
+
+        // On: Santa must not be seen.
+        roomLight.enabled = true;
+        for (float time = 0f; time < onSeconds && !santaSeen; time += Time.deltaTime)
+        {
+            if (roomOfCell[santa.cellX, santa.cellY] == room && !santa.isTree)
+            {
+                Debug.Log("Santa was seen in the light: you lose!");
+                santaSeen = true;
+                if (timer != null) timer.EndTimer();
+                yield break; // the light stays on
+            }
+            yield return null;
+        }
+
+        roomLight.enabled = false;
+        activeRooms.Remove(room);
+    }
+
+    // A random room with the light off. Returns -1 if there is none.
+    int PickRoom()
+    {
+        List<int> free = new List<int>();
+        for (int room = 0; room < lights.Count; room++)
+        {
+            if (!activeRooms.Contains(room))
+            {
+                free.Add(room);
+            }
+        }
+        if (free.Count == 0)
+        {
+            return -1;
+        }
+        return free[Random.Range(0, free.Count)];
     }
 
     void Update()
@@ -103,7 +162,7 @@ public class RoomLights : MonoBehaviour
 
         // Santa goes back to normal when the time is over and all the lights are off.
         treeTime -= Time.deltaTime;
-        if (santa.isTree && treeTime <= 0f && activeRoom == -1)
+        if (santa.isTree && treeTime <= 0f && activeRooms.Count == 0)
         {
             santa.SetTree(false);
         }

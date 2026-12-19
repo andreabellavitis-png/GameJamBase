@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class PauseMenu : MonoBehaviour
 {
     public GameObject pannello;
+    [SerializeField] private Timer.Timer timer;
 
     public bool InPausa { get; private set; }
 
@@ -23,6 +24,10 @@ public class PauseMenu : MonoBehaviour
         InPausa = pausa;
         pannello.SetActive(pausa);
         Time.timeScale = pausa ? 0f : 1f;
+
+        if (timer == null) return;
+        if (pausa) timer.PauseTimer();
+        else timer.PlayTimer();
     }
 
     void OnDestroy() => Time.timeScale = 1f;

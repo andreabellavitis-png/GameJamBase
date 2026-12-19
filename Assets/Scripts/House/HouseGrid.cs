@@ -24,7 +24,8 @@ using UnityEngine;
 //
 // The signs between two letters are the edges of the cells:
 //   | or -   a wall: Santa cannot pass
-//   space    nothing: Santa can pass (a door is just a missing wall)
+//   space    nothing: Santa can pass
+//   :        a door: Santa can pass, but the two cells are in different rooms
 //   +        a corner of the grid, it only keeps the drawing tidy
 //
 // Cell (0, 0) is the bottom-left letter of the file.
@@ -157,7 +158,18 @@ public class HouseGrid : MonoBehaviour
         }
 
         char edge = map[2 * x + 1 + stepX, 2 * y + 1 + stepY];
-        return edge != ' ';
+        return edge != ' ' && edge != ':';
+    }
+
+    // True if the next cell in the direction of the step is in the same room:
+    // there is no wall and no door between the two cells.
+    public bool IsSameRoom(int x, int y, int stepX, int stepY)
+    {
+        if (!IsInside(x, y) || !IsInside(x + stepX, y + stepY))
+        {
+            return false;
+        }
+        return map[2 * x + 1 + stepX, 2 * y + 1 + stepY] == ' ';
     }
 
     // True if Santa can go from the cell to the next one in the direction of the step:

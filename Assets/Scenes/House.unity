@@ -1923,6 +1923,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HousePlaceholders
   grid: {fileID: 1877258799}
   cubeMaterial: {fileID: 2100000, guid: 16f62f77d5a95424bb987e8aa696c7b9, type: 2}
+  wallMaterial: {fileID: 2100000, guid: ca502030716d9deda9a4095ca69e5b44, type: 2}
+  floorMaterial: {fileID: 2100000, guid: 65ae5ad3475a2e3b795a72464aa82bff, type: 2}
+  floorTextureCells: 2
   wallHeight: 0.6
   wallThickness: 0.1
 --- !u!4 &1877258801

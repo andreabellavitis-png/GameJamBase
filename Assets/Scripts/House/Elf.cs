@@ -27,6 +27,7 @@ public class Elf : MonoBehaviour
 
         isFound = true;
         HouseGame.elvesFound++;
+        HouseGame.AddPoints(20);
         transform.position += Vector3.up * 1.5f;
         SpriteRenderer picture = GetComponentInChildren<SpriteRenderer>();
         if (picture != null) picture.sprite = sprite;

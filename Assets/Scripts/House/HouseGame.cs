@@ -5,11 +5,16 @@
 //   {
 //       // the player won
 //   }
+
+using Unity.VisualScripting;
+
 public static class HouseGame
 {
     public static int elvesTotal;
     public static int elvesFound;
     public static bool presentDelivered;
+    public static int score;
+    public static bool exitedThroughChimney;
 
     // Call it when a level starts: it forgets the game before.
     public static void StartGame(int numberOfElves)
@@ -17,6 +22,13 @@ public static class HouseGame
         elvesTotal = numberOfElves;
         elvesFound = 0;
         presentDelivered = false;
+        score = 0;
+        exitedThroughChimney = false;
+    }
+
+    public static void AddPoints(int points)
+    {
+        score += points;
     }
 
     // True if the player won: all the elves found and the present delivered.

@@ -66,7 +66,7 @@ public class SantaMovement : MonoBehaviour
 
     void Update()
     {
-        if (Time.timeScale == 0f) return;
+        if (Time.timeScale == 0f || (timer != null && !timer.IsRunning)) return;
 
         if (isMoving)
         {
@@ -105,7 +105,9 @@ public class SantaMovement : MonoBehaviour
 
         if (cell == 'C')
         {
-            if (timer != null) timer.EndTimer();
+            if (timer == null) return;
+            HouseGame.exitedThroughChimney = true;
+            timer.EndTimer();
         }
         else if (cell == 'H' || cell == 'M')
         {
@@ -135,8 +137,7 @@ public class SantaMovement : MonoBehaviour
         }
         else if (cell == 'L' || cell == 'S')
         {
-            // Bonus time: Santa takes it and the cell becomes normal floor.
-            // TODO: add the bonus time to the timer.
+            if (cell == 'L') HouseGame.AddPoints(10);
             grid.SetCell(frontX, frontY, '.');
             RemoveMarker(frontX, frontY);
         }

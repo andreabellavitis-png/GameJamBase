@@ -15,6 +15,8 @@ namespace Timer
         private bool inCorso;
         private AudioSource musica;
 
+        public bool IsRunning => inCorso && remainingTime > 0f;
+
         private void Start()
         {
             StartTimer();

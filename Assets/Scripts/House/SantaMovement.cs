@@ -94,6 +94,21 @@ public class SantaMovement : MonoBehaviour
 
         // Hide the elves, then start the game with the number of elves really created.
         elfSpawner.SpawnElves();
+        foreach (Elf elf in elfSpawner.elves)
+        {
+            HidingPlace place = elf.hidingPlace;
+            if (elfSoundsByFurniture != null && place.id < elfSoundsByFurniture.Length)
+                place.foundSound = elfSoundsByFurniture[place.id];
+
+            if (place.foundSound == null)
+            {
+                Debug.LogWarning($"Doppiaggio mancante per il mobile {place.id}. Uso quello generico.");
+                place.foundSound = elfFoundSound;
+            }
+
+            if (place.foundSound != null) place.foundSound.LoadAudioData();
+        }
+
         HouseGame.StartGame(elfSpawner.elves.Count);
         Debug.Log("Elves hidden in the house: " + HouseGame.elvesTotal);
     }
@@ -183,16 +198,10 @@ public class SantaMovement : MonoBehaviour
             if (elf != null)
             {
                 bool lastElf = HouseGame.elvesFound + 1 == HouseGame.elvesTotal;
-                // The sound of the furniture where the elf was hidden.
-                AudioClip sound = elfFoundSound;
-                int furnitureId = elf.hidingPlace.id;
-                if (elfSoundsByFurniture != null && furnitureId < elfSoundsByFurniture.Length && elfSoundsByFurniture[furnitureId] != null)
-                {
-                    sound = elfSoundsByFurniture[furnitureId];
-                }
+                AudioClip sound = elf.hidingPlace.foundSound;
                 elf.JumpOut(lastElf ? giftElfSprite : elfSprite, sound);
 
-                Debug.Log("There is an elf here! Elves found: " + HouseGame.elvesFound + " of " + HouseGame.elvesTotal);
+                Debug.Log($"Mobile {elf.hidingPlace.id} | {sound?.name} | Elfi {HouseGame.elvesFound}/{HouseGame.elvesTotal}");
 
                 if (HouseGame.elvesFound == HouseGame.elvesTotal)
                 {

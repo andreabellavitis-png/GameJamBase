@@ -39,12 +39,11 @@ public class ElfSpawner : MonoBehaviour
             }
             else
             {
-                // No prefab yet: a small green cube is the elf.
-                GameObject cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                cube.transform.SetParent(transform);
-                cube.transform.localScale = Vector3.one * 0.4f;
-                cube.GetComponent<Renderer>().material.color = Color.green;
-                elf = cube.AddComponent<Elf>();
+                GameObject obj = new GameObject("Elf");
+                obj.transform.SetParent(transform);
+                obj.AddComponent<SpriteRenderer>();
+                obj.AddComponent<SpriteBillboard>();
+                elf = obj.AddComponent<Elf>();
             }
 
             elf.HideIn(free[index]);

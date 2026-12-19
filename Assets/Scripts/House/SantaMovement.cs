@@ -12,6 +12,8 @@ public class SantaMovement : MonoBehaviour
 
     [SerializeField] private Timer.Timer timer;
     [SerializeField] private AudioClip elfFoundSound;
+    [SerializeField] private Sprite elfSprite;
+    [SerializeField] private Sprite giftElfSprite;
 
     [Header("Santa Sprites")]
     [SerializeField] private Sprite front;
@@ -111,9 +113,8 @@ public class SantaMovement : MonoBehaviour
             Elf elf = elfSpawner.GetElfAt(frontX, frontY);
             if (elf != null)
             {
-                elf.JumpOut();
-                if (AudioManager.Instance != null)
-                    AudioManager.Instance.PlaySfx(elfFoundSound);
+                bool lastElf = HouseGame.elvesFound + 1 == HouseGame.elvesTotal;
+                elf.JumpOut(lastElf ? giftElfSprite : elfSprite, elfFoundSound);
 
                 Debug.Log("There is an elf here! Elves found: " + HouseGame.elvesFound + " of " + HouseGame.elvesTotal);
 

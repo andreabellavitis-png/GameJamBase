@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 // One elf hidden in a piece of furniture (a HidingPlace).
@@ -20,12 +21,37 @@ public class Elf : MonoBehaviour
     }
 
     // Call it when Santa interacts with the furniture where the elf is hidden.
-    public void JumpOut()
+    public void JumpOut(Sprite sprite, AudioClip sound)
     {
+        if (isFound) return;
+
         isFound = true;
-        transform.position += Vector3.up; // above the furniture, so it can be seen
-        SetVisible(true);
         HouseGame.elvesFound++;
+        transform.position += Vector3.up * 1.5f;
+        SpriteRenderer picture = GetComponentInChildren<SpriteRenderer>();
+        if (picture != null) picture.sprite = sprite;
+        SetVisible(true);
+        StartCoroutine(PlayAndHide(sound));
+    }
+
+    IEnumerator PlayAndHide(AudioClip sound)
+    {
+        if (sound != null)
+        {
+            AudioSource source = gameObject.AddComponent<AudioSource>();
+            if (AudioManager.Instance != null)
+                source.outputAudioMixerGroup = AudioManager.Instance.gruppoSfx;
+
+            source.clip = sound;
+            source.Play();
+            while (source.isPlaying) yield return null;
+        }
+        else
+        {
+            yield return new WaitForSecondsRealtime(1f);
+        }
+
+        SetVisible(false);
     }
 
     // Shows or hides the picture of the elf.

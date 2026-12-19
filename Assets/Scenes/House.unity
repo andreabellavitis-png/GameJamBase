@@ -513,8 +513,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HouseCamera
   grid: {fileID: 1877258799}
-  angle: 35
-  margin: 1.2
+  angle: 55
+  margin: 1
 --- !u!1001 &639899014
 PrefabInstance:
   m_ObjectHideFlags: 0

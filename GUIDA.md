@@ -190,10 +190,12 @@ Tutta l'interfaccia è volutamente brutta e va sostituita con la grafica degli a
 ```powershell
 git add -A
 git commit -m "cosa ho fatto"
+git push
 ```
 
 Fallo spesso: ogni commit è un punto a cui tornare. Per vedere la storia: `git log --oneline`.
-Il repository è solo su questo computer: non c'è copia online finché non colleghi un remoto.
+`git push` manda la copia su GitHub (repository privato `andreabellavitis-png/GameJamBase`):
+senza push il lavoro resta solo su questo computer.
 
 ## 12. Se qualcosa non va
 

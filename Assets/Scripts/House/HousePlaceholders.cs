@@ -30,12 +30,29 @@ public class HousePlaceholders : MonoBehaviour
     {
         char cell = grid.GetCell(x, y);
 
+        if (cell == 'X')
+        {
+            return; // outside the house: nothing to build
+        }
+
         // Every cell has a floor tile, with a small gap so the grid lines are visible.
         CreateCube("Floor", x, y, 0.95f, 0.1f, -0.05f, new Color(0.75f, 0.65f, 0.5f));
 
         if (cell == 'M')
         {
             CreateCube("Marker", x, y, 0.8f, 0.6f, 0.3f, new Color(0.45f, 0.28f, 0.15f)); // furniture: brown
+        }
+        else if (cell == 'H')
+        {
+            CreateCube("Marker", x, y, 0.8f, 0.6f, 0.3f, new Color(0.95f, 0.85f, 0.2f));  // hiding place: yellow
+        }
+        else if (cell == 'T')
+        {
+            CreateCube("Marker", x, y, 0.9f, 0.05f, 0.03f, new Color(0.6f, 0.2f, 0.7f));  // carpet: purple
+        }
+        else if (cell == 'S')
+        {
+            CreateCube("Marker", x, y, 0.4f, 0.3f, 0.15f, new Color(0.4f, 0.3f, 0.25f));  // cigarettes: dark brown
         }
         else if (cell == 'C')
         {
